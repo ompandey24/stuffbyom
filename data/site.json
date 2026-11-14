@@ -15,7 +15,7 @@
     "count": "120+ clients",
     "label": "trust our edits",
     "center": {
-      "src": "/uploads/face.webp"
+      "src": ""
     },
     "list": [
       {
@@ -32,6 +32,14 @@
         "emoji": "🔥",
         "img": "/emoji/fire.png",
         "tone": 10,
+        "src": ""
+      },
+      {
+        "name": "Sana",
+        "role": "Fashion creator",
+        "emoji": "🤩",
+        "img": "/emoji/star-eyes.png",
+        "tone": 7,
         "src": ""
       },
       {

@@ -67,16 +67,18 @@ function Clients({ base }: { base: number }) {
   return (
     <motion.div className="proof" initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, ease, delay: base }}>
       <div className="cline">
-        {left.map((c, i) => tile(c, i, i))}
-        <motion.span className="ctile mid" initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 18, delay: base + 0.15 }} aria-label={brand.name}>
-          {clients.center.src ? (
-            // eslint-disable-next-line @next/next/no-img-element
-            <img src={clients.center.src} alt={brand.name} />
-          ) : (
-            <svg viewBox="0 0 64 64" fill="currentColor" aria-hidden><path d="M2 8h16v16H2zm0 32h16v16H2zm16-16h16v16H18zm16-16h28v48H34V40h12V24H34z" /></svg>
-          )}
-        </motion.span>
-        {right.map((c, i) => tile(c, half + i, i))}
+        {clients.center.src ? (
+          <>
+            {left.map((c, i) => tile(c, i, i))}
+            <motion.span className="ctile mid" initial={{ opacity: 0, scale: 0.4 }} animate={{ opacity: 1, scale: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 18, delay: base + 0.15 }} aria-label={brand.name}>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={clients.center.src} alt={brand.name} />
+            </motion.span>
+            {right.map((c, i) => tile(c, half + i, i))}
+          </>
+        ) : (
+          clients.list.map((c, i) => tile(c, i, i))
+        )}
       </div>
       <p>
         <b>{clients.count}</b>
