@@ -257,7 +257,7 @@ addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLow
 const NAV = [
   ['Videos', [['reels', 'Short videos', '\u{1F4F1}'], ['longs', 'Long videos', '\u{1F3AC}'], ['work', 'Work section text', '\u{1F5BC}']]],
   ['Home page', [['hero', 'Top of page (hero)', '\u{1F3E0}'], ['clients', 'Happy clients', '\u{1F600}'], ['pinboard', 'Testimonials', '\u{1F4AC}'], ['steps', 'Your photo & steps', '\u{1F9D1}'], ['socials', 'Social links', '\u{1F517}'], ['stats', 'Numbers bar', '\u{1F4C8}'], ['tools', 'Tools you use', '\u{1F6E0}'], ['compare', 'Why us', '\u{2696}'], ['services', 'Services', '\u{2728}'], ['scales', 'How it works', '\u{1F4A1}'], ['faq', 'FAQ', '\u{2753}'], ['contact', 'Contact form', '\u{2709}'], ['cta', 'Last call-to-action', '\u{1F4E3}'], ['footer', 'Footer', '\u{1F9BF}']]],
-  ['Whole site', [['brand', 'Name, email & links', '\u{1F3F7}'], ['navLinks', 'Top menu', '\u{2630}'], ['ui', 'Buttons & small texts', '\u{1F524}']]],
+  ['Whole site', [['brand', 'Name, email & links', '\u{1F3F7}'], ['navLinks', 'Top menu', '\u{2630}'], ['ui', 'Buttons & small texts', '\u{1F524}'], ['legal', 'Privacy & Terms', '\u{1F4DC}']]],
   ['Files', [['_media', 'Uploaded files', '\u{1F4C1}']]],
   ['Not on the site now', [['studio', 'Studio / team', '\u{1F465}'], ['pricing', 'Pricing', '\u{1F4B2}']]],
 ];
@@ -283,6 +283,7 @@ const HELP = {
   brand: ['Name, email & links', 'Your brand name, email, phone, social links and your Calendly link for the "Book a call" popup.'],
   navLinks: ['Top menu', 'The menu links. Use #work, #services, #faq etc. for page sections, or a full https:// link.'],
   ui: ['Buttons & small texts', 'Every small word on the site that is not in another section: the Book a call button, the "Hurry, only 3 slots" line, form labels, footer headings and the Explore more page words. Use {n} and {name} exactly as written, and *stars* to make words bold.'],
+  legal: ['Privacy & Terms', 'The two pages linked from the footer. Each page is a list of sections (heading + text). In a text, a blank line starts a new paragraph and lines that start with "- " become a bullet list. Change the date when you edit them. These are general-purpose texts, so have them read by someone you trust before relying on them.'],
   studio: ['Studio / team', 'This section is turned off on the website for now.'],
   pricing: ['Pricing', 'This section is turned off on the website for now.'],
 };
@@ -290,7 +291,7 @@ const TITLE_TIP = 'Tip: put *stars* around a word to highlight it in lime. Examp
 
 const HIDE = new Set(['tone', 'emoji']);
 // text that exists in the data file but is not shown anywhere on the site any more
-const HIDE_PATHS = new Set(['hero.text', 'hero.ring', 'hero.badge', 'contact.bookTitle', 'contact.bookText', 'pinboard.hint', 'pinboard.cardTitle', 'pinboard.cardSub', 'cta.button']);
+const HIDE_PATHS = new Set(['brand.phone', 'brand.instagram', 'brand.youtube', 'hero.text', 'hero.ring', 'hero.badge', 'contact.bookTitle', 'contact.bookText', 'pinboard.hint', 'pinboard.cardTitle', 'pinboard.cardSub', 'cta.button']);
 const FIXED = new Set(['hero.phones', 'hero.chips', 'scales.cards', 'scales.chips']);
 const MEDIA = new Set(['src', 'thumb', 'img', 'logo', 'favicon']);
 const ICONS = {
@@ -299,6 +300,7 @@ const ICONS = {
   'socials.icon': ['instagram', 'linkedin', 'x', 'youtube', 'tiktok', 'email', 'behance'],
 };
 const LABEL = {
+  whatsapp: 'WhatsApp link (opens WhatsApp when clicked)', updated: 'Last updated (date shown on the page)', intro: 'Opening paragraph', heading: 'Section heading', sections: 'Sections', privacy: 'Privacy Policy page', terms: 'Terms & Conditions page',
   logo: 'Your logo (replaces the star icon next to your name)', favicon: 'Small tab icon (square picture shown in the browser tab)',
   title: 'Heading', sub: 'Small text under heading', text: 'Text', badge: 'Small badge', name: 'Name', role: 'Role', src: 'Image / photo', thumb: 'Cover image', img: 'Image',
   embed: 'Video link', href: 'Link', icon: 'Icon', hi: 'Greeting', quote: 'Review text', color: 'Pin colour', q: 'Question', a: 'Answer', cta: 'Button text', tag: 'Small tag', price: 'Price',
@@ -316,6 +318,7 @@ const HINT = {
   href: 'A full link starting with https://',
   calendly: 'Example: https://calendly.com/yourname/20min',
   slots: 'Shown as "Hurry, only 3 slots left this month".',
+  whatsapp: 'Example: https://wa.me/91XXXXXXXXXX (country code + number, no + or spaces). Shown in the footer as the word "WhatsApp", so your number is not written on the page, but it is inside the link.',
 };
 const LABEL_AT = {
   'clients.list.src': 'Client photo (the round picture)', 'clients.list.img': 'Small emoji sticker on the photo', 'clients.center.src': 'Middle tile picture (leave empty = no middle tile, just the clients)',

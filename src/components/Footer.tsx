@@ -1,7 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { brand, cta, footer, ui } from '@/content';
+import { brand, cta, footer, socials, ui } from '@/content';
 import BookBtn from './BookBtn';
 import { Arrow, Magnetic, Reveal, Words, ease } from './ui';
 
@@ -33,24 +33,25 @@ export default function Footer() {
         <div>
           <h4>{ui.footer.legal}</h4>
           {footer.legal.map((l) => (
-            <a key={l} href="#">{l}</a>
+            <a key={l.label} href={l.href}>{l.label}</a>
           ))}
         </div>
         <div>
           <h4>{ui.footer.follow}</h4>
-          <a href={brand.instagram}>Instagram</a>
-          <a href={brand.youtube}>YouTube</a>
+          {socials.filter((s) => s.href && s.icon !== 'email').map((s) => (
+            <a key={s.name} href={s.href} target="_blank" rel="noreferrer">{s.name}</a>
+          ))}
         </div>
         <div>
           <h4>{ui.footer.contact}</h4>
           <a href={`mailto:${brand.email}`}>{brand.email}</a>
-          <p>{brand.phone}</p>
+          {brand.whatsapp ? <a href={brand.whatsapp} target="_blank" rel="noreferrer">{ui.footer.whatsapp}</a> : null}
         </div>
       </motion.div>
 
       <div className="legalbar">
         <span>&copy; {new Date().getFullYear()} {brand.name}. All rights reserved.</span>
-        <span className="giant">{brand.name}</span>
+        <span className="giant" style={{ ['--n' as string]: brand.name.length }}>{brand.name}</span>
       </div>
     </footer>
   );

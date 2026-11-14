@@ -30,3 +30,4 @@ export const steps = site.steps;
 export const socials = site.socials;
 export const pinboard = site.pinboard;
 export const ui = site.ui;
+export const legal = site.legal;

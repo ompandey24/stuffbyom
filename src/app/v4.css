@@ -278,3 +278,19 @@ html .bkm-logo img.brand-logo, html[data-theme='dark'] .bkm-logo img.brand-logo 
 .btn.btn-ghost.sbtn::before { content: ''; position: absolute; inset: 0; z-index: -1; background: #0a0a0a; border-radius: inherit; clip-path: circle(0% at 50% 100%); transition: clip-path 0.55s var(--ease); }
 .btn.btn-ghost.sbtn:hover { color: #fff; border-color: #0a0a0a; }
 .btn.btn-ghost.sbtn:hover::before { clip-path: circle(150% at 50% 100%); }
+
+/* the big name at the bottom shrinks to fit longer names */
+.giant { font-size: min(17rem, calc(96vw / (var(--n, 8) * 0.64))); }
+
+/* Privacy Policy and Terms pages */
+.legal { padding-top: 140px; }
+.legal .wrap { max-width: 780px; }
+.legal h1 { font-size: clamp(2.2rem, 5vw, 3.2rem); letter-spacing: -0.03em; line-height: 1.05; margin: 20px 0 8px; font-weight: 500; }
+.legal-up { margin: 0 0 22px; color: var(--muted); font-size: 0.9rem; }
+.legal-intro { margin: 0 0 34px; font-size: 1.06rem; line-height: 1.65; }
+.legal section { margin: 0 0 30px; }
+.legal h2 { margin: 0 0 10px; font-size: 1.22rem; letter-spacing: -0.02em; font-weight: 500; }
+.legal p, .legal li { font-size: 1rem; line-height: 1.7; color: #333; }
+.legal p { margin: 0 0 12px; }
+.legal ul { margin: 0 0 12px; padding-left: 22px; }
+.legal-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 44px; padding-top: 26px; border-top: 1px solid var(--line); }
