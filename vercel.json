@@ -1,0 +1,12 @@
+{
+  "framework": null,
+  "buildCommand": "npm run build:site",
+  "outputDirectory": "out",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/admin?path=:path*" },
+    { "source": "/admin", "destination": "/admin/index.html" }
+  ],
+  "headers": [
+    { "source": "/admin/(.*)", "headers": [{ "key": "Cache-Control", "value": "no-store" }, { "key": "X-Frame-Options", "value": "DENY" }, { "key": "X-Robots-Tag", "value": "noindex, nofollow" }] }
+  ]
+}

@@ -1,0 +1,76 @@
+PUTTING THE WEBSITE + ADMIN ONLINE (so nothing has to run on your PC)
+=====================================================================
+
+What you get
+  - Your website:  https://YOUR-SITE.netlify.app
+  - Your admin:    https://YOUR-SITE.netlify.app/admin      (password locked)
+  You edit in the admin from any phone or laptop, press PUBLISH, and about 1 minute later the website shows it.
+  Your PC does not need to be on.
+
+How it works (so nothing is a mystery)
+  GitHub  = the safe place where your website files and content are stored (keep it PRIVATE).
+  Netlify = the company that shows the website to the world, free.
+  The admin saves into GitHub, and Netlify rebuilds the site by itself.
+
+You need to do 4 things yourself (they need YOUR accounts and passwords, nobody else should type them):
+
+STEP 1 - GitHub account and a private repository
+  1. Go to github.com and sign up (or log in).
+  2. Click the "+" (top right) > "New repository".
+  3. Name: my-website      Choose: PRIVATE      Do NOT tick "Add a README".  Click "Create repository".
+  4. Copy the address it shows, it looks like  https://github.com/YOURNAME/my-website.git
+
+STEP 2 - Send the website files to GitHub
+  Double-click  Upload-To-GitHub.bat  (it is in this folder / in Portfolio-Delivery).
+  Paste the address from step 1. A window may ask you to sign in to GitHub, do it, then run the file once more.
+  When it says "branch 'main' set up to track", the files are on GitHub.
+
+STEP 3 - A key so the admin can save into your repository
+  1. GitHub > your picture (top right) > Settings > (bottom left) Developer settings
+     > Personal access tokens > Fine-grained tokens > Generate new token.
+  2. Name: website-admin.  Expiration: 1 year (or "No expiration" if offered).
+  3. "Repository access" > Only select repositories > choose my-website.
+  4. "Permissions" > Repository permissions > Contents > set to  Read and write.
+  5. Generate token. COPY the long text that starts with  github_pat_  (GitHub shows it only once).
+
+STEP 4 - Netlify
+  1. Go to netlify.com > Sign up with GitHub.
+  2. "Add new site" > "Import an existing project" > GitHub > choose my-website.
+  3. The build settings fill in by themselves (they are in netlify.toml). Do not change them.
+  4. Before you press Deploy, open "Add environment variables" and add these 3 (Key = Value):
+        GITHUB_TOKEN   =  the github_pat_... text from step 3
+        GITHUB_REPO    =  YOURNAME/my-website          (your GitHub name, a slash, the repository name)
+        SESSION_SECRET =  the long text in the file  Website-Hosting-Secrets.txt  on your Desktop
+  5. Press Deploy. After 1 to 2 minutes your site is live.
+  6. Open  https://YOUR-SITE.netlify.app/admin  and log in with your admin password
+     (the file  Website-Admin-Password.txt  on your Desktop). Then press the Security button and turn on
+     2-step verification, it is the best protection for an admin that is on the internet.
+
+Using it every day
+  - Open /admin, change anything (videos, texts, photos, links), press PUBLISH. Wait about 1 minute, refresh the site.
+  - Videos: upload to YouTube (Unlisted is fine) and paste the link. Online you cannot upload MP4 files directly.
+  - Pictures: upload them in the admin, they are shrunk automatically (limit about 4 MB each).
+  - Your changes are only sent when you press PUBLISH. If you close the page by mistake, the admin offers to
+    bring your unpublished changes back next time.
+  - History (button on top) shows every earlier version. You can go back to any of them.
+  - From now on change things ONLY in the online admin. The copy on your PC does not update by itself.
+
+Your own domain (yourname.com)
+  Netlify > Domain management > Add a domain. Follow what it shows.
+
+Safety rules
+  - The GitHub repository MUST stay PRIVATE.
+  - The token (github_pat_...) and the SESSION_SECRET go ONLY into Netlify. Never send them to anyone.
+  - Strong password + 2-step verification. Five wrong tries lock the login for a while.
+
+If you forget the admin password
+  1. On your PC double-click Reset-Admin-Password.bat and type a new password.
+  2. On GitHub open your repository > folder "data" > "Add file" > "Upload files" and upload the file
+     C:\Users\pc\Downloads\video-editor-agency-v8\admin\auth.json  (replace the old auth.json).  Commit.
+  3. The new password works at once.
+
+Using Vercel instead of Netlify (works too)
+  Same steps, but in Vercel choose Framework Preset = "Other" and add the same 3 variables.
+  Note: Vercel's free plan is meant for non-commercial use, so for a business website Netlify (free) is the safer choice.
+
+Prices: GitHub free, Netlify free (100 GB traffic a month is plenty for a portfolio). Domain name about 800 to 1000 rupees a year, optional.

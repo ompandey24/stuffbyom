@@ -1,0 +1,11 @@
+node_modules
+.next
+out
+.vercel
+*.tmp
+tsconfig.tsbuildinfo
+next-env.d.ts
+# local admin only (never upload these)
+admin/auth.json
+admin/sessions.json
+data/backups

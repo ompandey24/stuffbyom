@@ -1,0 +1,846 @@
+{
+  "bigWords": "Video Editing — Motion — AI Avatars — Automation — Clipping — ",
+  "brand": {
+    "name": "Yourname",
+    "tag": "Video Studio",
+    "email": "hello@yourdomain.com",
+    "phone": "+00 00000 00000",
+    "instagram": "https://instagram.com/",
+    "youtube": "https://youtube.com/",
+    "calendly": "https://calendly.com/mirzapur2476/30min"
+  },
+  "clients": {
+    "count": "120+ clients",
+    "label": "trust our edits",
+    "center": {
+      "src": ""
+    },
+    "list": [
+      {
+        "name": "Maya",
+        "role": "900k subs",
+        "emoji": "❤️",
+        "img": "/emoji/heart.png",
+        "tone": 0,
+        "src": ""
+      },
+      {
+        "name": "Daniel",
+        "role": "Podcast host",
+        "emoji": "🔥",
+        "img": "/emoji/fire.png",
+        "tone": 10,
+        "src": ""
+      },
+      {
+        "name": "Lucia",
+        "role": "Lifestyle creator",
+        "emoji": "👏",
+        "img": "/emoji/clap.png",
+        "tone": 4,
+        "src": ""
+      },
+      {
+        "name": "Arjun",
+        "role": "Travel vlogger",
+        "emoji": "😍",
+        "img": "/emoji/memoji.webp",
+        "tone": 3,
+        "src": ""
+      }
+    ]
+  },
+  "compare": {
+    "badge": "Why us",
+    "title": "There is a *better* way to get _videos_ made",
+    "columns": [
+      {
+        "title": "Marketplaces",
+        "good": false,
+        "items": [
+          "A random editor every time",
+          "No clear strategy",
+          "Long back and forth",
+          "Quality is a gamble",
+          "You manage everything"
+        ]
+      },
+      {
+        "title": "Big agencies",
+        "good": false,
+        "items": [
+          "Expensive retainers",
+          "Slow turnaround",
+          "Juniors on your project",
+          "Rigid packages",
+          "Heavy, slow process"
+        ]
+      },
+      {
+        "title": "Yourname",
+        "good": true,
+        "items": [
+          "One dedicated editor",
+          "Hook-first strategy",
+          "Delivery in 48 hours",
+          "Consistent quality",
+          "We manage everything"
+        ]
+      }
+    ]
+  },
+  "contact": {
+    "badge": "Contact",
+    "title": "Contact us for amazing *video* _projects_",
+    "sub": "Tell us about your channel and goals. We reply within a day.",
+    "services": [
+      "Short form editing",
+      "Long form editing",
+      "Podcast editing",
+      "Ads & UGC",
+      "VSL & sales videos",
+      "Motion graphics",
+      "AI avatar UGC",
+      "Page & workflow automation",
+      "Clipping",
+      "Thumbnails",
+      "Something else"
+    ],
+    "budgets": [
+      "Under $500",
+      "$500 – $1,000",
+      "$1,000 – $3,000",
+      "$3,000+"
+    ],
+    "bookTitle": "Prefer to talk?",
+    "bookText": "Book a free 20 minute call."
+  },
+  "cta": {
+    "title": "Ready to make your next video *worth* _watching_?",
+    "text": "Let's build a content system that consistently drives views, engagement and results.",
+    "button": "Book a call"
+  },
+  "faq": {
+    "badge": "FAQ",
+    "title": "Everything you *need* to _know_",
+    "items": [
+      {
+        "q": "How does this work?",
+        "a": "We start with a short call to understand your goals and style. You send footage, we send back the first draft in 48 hours, and we revise until you love it."
+      },
+      {
+        "q": "Who will edit my videos?",
+        "a": "A dedicated editor from our team leads every project, with specialists for motion, colour and sound where it helps."
+      },
+      {
+        "q": "What kind of content do you work with?",
+        "a": "Reels, Shorts, TikToks, YouTube videos, podcasts, ads, VSLs, AI avatar videos, motion graphics and clipping."
+      },
+      {
+        "q": "Do I need to script or plan content myself?",
+        "a": "No. Send raw footage or rough ideas and we plan the hooks and structure for you."
+      },
+      {
+        "q": "How fast is delivery?",
+        "a": "Short videos in 24 to 48 hours. Long videos depend on length, and we agree a clear timeline before we start."
+      },
+      {
+        "q": "How many revisions do I get?",
+        "a": "Starter includes two rounds per video. Growth and Studio plans include unlimited revisions."
+      }
+    ]
+  },
+  "footer": {
+    "company": [
+      "Work",
+      "Services",
+      "Process",
+      "Contact"
+    ],
+    "legal": [
+      "Privacy Policy",
+      "Terms & Conditions",
+      "Refund Policy"
+    ]
+  },
+  "hero": {
+    "badge": "Video Editing Studio",
+    "slots": 3,
+    "title": "Edits that make people *stop* _scrolling_",
+    "text": "One editor today, a full creative studio tomorrow. Reels, YouTube, ads, AI avatars and automation, all under one roof.",
+    "primary": "Book a call",
+    "secondary": "Free sample!",
+    "phones": [
+      {
+        "src": "",
+        "tone": 1
+      },
+      {
+        "src": "",
+        "tone": 2
+      },
+      {
+        "src": "",
+        "tone": 3
+      }
+    ],
+    "chips": [
+      "50M+ Views",
+      "100+ Clients"
+    ],
+    "ring": "Open for new projects • Open for new projects • "
+  },
+  "longs": [
+    {
+      "title": "Long form edit 1",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 4,
+      "views": "540K",
+      "likes": "38K"
+    },
+    {
+      "title": "Long form edit 2",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 5,
+      "views": "3.3M",
+      "likes": "241K"
+    },
+    {
+      "title": "Long form edit 3",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 6,
+      "views": "1.8M",
+      "likes": "127K"
+    },
+    {
+      "title": "Long form edit 4",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 7,
+      "views": "720K",
+      "likes": "61K"
+    },
+    {
+      "title": "Long form edit 5",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 8,
+      "views": "2.9M",
+      "likes": "208K"
+    },
+    {
+      "title": "Long form edit 6",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 9,
+      "views": "1.1M",
+      "likes": "83K"
+    },
+    {
+      "title": "Long form edit 7",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 10,
+      "views": "640K",
+      "likes": "47K"
+    },
+    {
+      "title": "Long form edit 8",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 11,
+      "views": "5.2M",
+      "likes": "398K"
+    },
+    {
+      "title": "Long form edit 9",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 0,
+      "views": "980K",
+      "likes": "72K"
+    },
+    {
+      "title": "Long form edit 10",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 1,
+      "views": "1.6M",
+      "likes": "119K"
+    }
+  ],
+  "navLinks": [
+    [
+      "Work",
+      "#work"
+    ],
+    [
+      "Why us",
+      "#why"
+    ],
+    [
+      "Services",
+      "#services"
+    ],
+    [
+      "Process",
+      "#process"
+    ],
+    [
+      "Reviews",
+      "#reviews"
+    ],
+    [
+      "FAQ",
+      "#faq"
+    ],
+    [
+      "Contact",
+      "#contact"
+    ]
+  ],
+  "pinboard": {
+    "badge": "Testimonial",
+    "title": "What our premium clients are saying *about* _us_",
+    "sub": "",
+    "hint": "Drag any note around",
+    "cardTitle": "Kind words from clients",
+    "cardSub": "Drag any note around. It stays where you drop it.",
+    "notes": [
+      {
+        "quote": "Clear plan, clear price and zero surprises at the end. The smoothest project we ran all year.",
+        "name": "Ana M.",
+        "role": "Café owner",
+        "color": "#e2483d",
+        "tone": 4,
+        "src": "",
+        "img": ""
+      },
+      {
+        "quote": "Fast, calm and weirdly fun to work with. Every call ended with a next step. Already booked again.",
+        "name": "Ravi P.",
+        "role": "Marketing lead",
+        "color": "#3f7be0",
+        "tone": 3,
+        "src": "",
+        "img": ""
+      },
+      {
+        "quote": "Our launch video finally looks the way the product feels. The whole team keeps sharing it.",
+        "name": "Danish",
+        "role": "Founder",
+        "color": "#f2a91f",
+        "tone": 10,
+        "src": "",
+        "img": ""
+      },
+      {
+        "quote": "Fast turnaround, zero hand-holding. The edits just land, and the captions sound exactly like me.",
+        "name": "Mara L.",
+        "role": "Fitness coach",
+        "color": "#2fa866",
+        "tone": 6,
+        "src": "",
+        "img": ""
+      },
+      {
+        "quote": "Sent a messy folder of clips, got back an actual story. My audience noticed straight away.",
+        "name": "Alex",
+        "role": "Travel creator",
+        "color": "#8a5cf0",
+        "tone": 8,
+        "src": "",
+        "img": ""
+      },
+      {
+        "quote": "Worth it twice over. Our product pages finally feel premium, and customers keep saying so.",
+        "name": "Omar F.",
+        "role": "Shop owner",
+        "color": "#f0642b",
+        "tone": 1,
+        "src": "",
+        "img": ""
+      }
+    ]
+  },
+  "pricing": {
+    "badge": "Pricing",
+    "title": "Simple pricing, *built* to _scale_",
+    "plans": [
+      {
+        "name": "Starter",
+        "text": "For creators getting started with consistent short-form content.",
+        "price": "$299",
+        "features": [
+          "8 short videos/month",
+          "Hook-first editing",
+          "Captions & sound design",
+          "2 revisions per video",
+          "48 hour delivery"
+        ],
+        "cta": "Get Started",
+        "featured": false
+      },
+      {
+        "name": "Growth",
+        "text": "For brands and creators serious about scaling content.",
+        "price": "$799",
+        "features": [
+          "20 short + 2 long videos",
+          "Thumbnails included",
+          "Multi-platform exports",
+          "Unlimited revisions",
+          "Performance tracking"
+        ],
+        "cta": "Start Growing",
+        "featured": true
+      },
+      {
+        "name": "Studio",
+        "text": "For teams that want a full content department.",
+        "price": "$1,999",
+        "features": [
+          "40+ videos/month",
+          "AI avatar & ads included",
+          "Motion graphics",
+          "Dedicated team",
+          "Priority delivery"
+        ],
+        "cta": "Book a Call",
+        "featured": false
+      }
+    ],
+    "note": "Custom plans available. Prices are placeholders, change them in content.ts."
+  },
+  "reels": [
+    {
+      "title": "Reel 1",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 1,
+      "views": "860K",
+      "likes": "52K"
+    },
+    {
+      "title": "Reel 2",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 2,
+      "views": "1.2M",
+      "likes": "94K"
+    },
+    {
+      "title": "Reel 3",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 3,
+      "views": "4.1M",
+      "likes": "312K"
+    },
+    {
+      "title": "Reel 4",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 4,
+      "views": "540K",
+      "likes": "38K"
+    },
+    {
+      "title": "Reel 5",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 5,
+      "views": "3.3M",
+      "likes": "241K"
+    },
+    {
+      "title": "Reel 6",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 6,
+      "views": "1.8M",
+      "likes": "127K"
+    },
+    {
+      "title": "Reel 7",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 7,
+      "views": "720K",
+      "likes": "61K"
+    },
+    {
+      "title": "Reel 8",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 8,
+      "views": "2.9M",
+      "likes": "208K"
+    },
+    {
+      "title": "Reel 9",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 9,
+      "views": "1.1M",
+      "likes": "83K"
+    },
+    {
+      "title": "Reel 10",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 10,
+      "views": "640K",
+      "likes": "47K"
+    },
+    {
+      "title": "Reel 11",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 11,
+      "views": "5.2M",
+      "likes": "398K"
+    },
+    {
+      "title": "Reel 12",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 0,
+      "views": "980K",
+      "likes": "72K"
+    },
+    {
+      "title": "Reel 13",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 1,
+      "views": "1.6M",
+      "likes": "119K"
+    },
+    {
+      "title": "Reel 14",
+      "embed": "",
+      "src": "",
+      "thumb": "",
+      "tone": 2,
+      "views": "2.4M",
+      "likes": "186K"
+    }
+  ],
+  "scales": {
+    "badge": "Process",
+    "title": "How it *works*",
+    "cards": [
+      {
+        "tag": "Takes ~20 minutes",
+        "title": "Quick brief call",
+        "text": "We understand your brand, goals and the style you like, then plan the hooks."
+      },
+      {
+        "tag": "No setup needed",
+        "title": "Send your footage",
+        "text": "Drive, Dropbox or WeTransfer. Record on a phone, camera or podcast mic."
+      },
+      {
+        "tag": "Revisions included",
+        "title": "We edit, you review",
+        "text": "First draft in 48 hours. Tell us what to change, we fix it fast."
+      },
+      {
+        "tag": "Organic growth",
+        "title": "Publish and grow",
+        "text": "Get files for every platform. We track what works and improve the next batch."
+      }
+    ],
+    "chat": [
+      {
+        "side": "right",
+        "text": "Hey, I need edits for my channel"
+      },
+      {
+        "side": "right",
+        "text": "Let's talk?"
+      },
+      {
+        "side": "left",
+        "text": "Sure! Let's hop on a call"
+      },
+      {
+        "side": "left",
+        "text": "Tomorrow, 7:30 PM"
+      }
+    ],
+    "chips": [
+      [
+        "+32% Retention",
+        "3.2x Engagement",
+        "Hook Win Rate"
+      ],
+      [
+        "+120K Views",
+        "85% Avg Retention",
+        "Pattern Detected"
+      ],
+      [
+        "Top 10% Performing",
+        "+20K Followers",
+        "1M Reach"
+      ]
+    ]
+  },
+  "services": {
+    "badge": "Services",
+    "title": "Everything your *content* _needs_",
+    "sub": "",
+    "items": [
+      {
+        "name": "Short form editing",
+        "icon": "phone",
+        "text": "Reels, Shorts and TikToks with hooks, captions, sound design and pacing built for retention."
+      },
+      {
+        "name": "Long form editing",
+        "icon": "video",
+        "text": "YouTube videos with story structure, b-roll, graphics and pacing people finish."
+      },
+      {
+        "name": "Podcast editing",
+        "icon": "mic",
+        "text": "Full episodes plus clips for every platform, cleaned, cut and captioned."
+      },
+      {
+        "name": "Ads & UGC",
+        "icon": "ad",
+        "text": "Direct-response ads and UGC edits made to convert, with hooks you can A/B test."
+      },
+      {
+        "name": "VSL & sales videos",
+        "icon": "trend",
+        "text": "Long sales videos with persuasive structure, motion and proof built in."
+      },
+      {
+        "name": "Motion graphics",
+        "icon": "spark",
+        "text": "Animated titles, UI motion and explainers that make ideas easy to follow."
+      },
+      {
+        "name": "AI avatar UGC",
+        "icon": "user",
+        "text": "AI presenters and voiceovers, so you get UGC-style videos without filming."
+      },
+      {
+        "name": "Page & workflow automation",
+        "icon": "bolt",
+        "text": "Landing pages and automations that save hours: forms, CRMs, delivery flows."
+      },
+      {
+        "name": "Clipping",
+        "icon": "scissors",
+        "text": "We turn long videos and streams into viral clips and post them on schedule."
+      },
+      {
+        "name": "Thumbnails",
+        "icon": "image",
+        "text": "Click-worthy thumbnails and covers designed alongside every video."
+      }
+    ]
+  },
+  "socials": [
+    {
+      "name": "Instagram",
+      "href": "",
+      "icon": "instagram"
+    },
+    {
+      "name": "LinkedIn",
+      "href": "",
+      "icon": "linkedin"
+    },
+    {
+      "name": "X",
+      "href": "",
+      "icon": "x"
+    },
+    {
+      "name": "YouTube",
+      "href": "",
+      "icon": "youtube"
+    },
+    {
+      "name": "TikTok",
+      "href": "",
+      "icon": "tiktok"
+    },
+    {
+      "name": "Email",
+      "href": "",
+      "icon": "email"
+    },
+    {
+      "name": "Behance",
+      "href": "",
+      "icon": "behance"
+    }
+  ],
+  "stats": [
+    "50M+ Views Generated",
+    "500+ Videos Delivered",
+    "100+ Happy Clients",
+    "48h Average Turnaround",
+    "85% Average Retention"
+  ],
+  "steps": {
+    "badge": "Our editing process",
+    "title": "Simple steps, *premium* _results_",
+    "photo": {
+      "src": "",
+      "tone": 0,
+      "hi": "Hi, I'm your editor 👋",
+      "text": "5+ years crafting edits for creators & brands."
+    },
+    "items": [
+      {
+        "icon": "call",
+        "title": "Discovery call",
+        "text": "We talk goals, style and audience."
+      },
+      {
+        "icon": "file",
+        "title": "Footage & brief",
+        "text": "Share your files, we plan the edit."
+      },
+      {
+        "icon": "clap",
+        "title": "Edit & revise",
+        "text": "First draft fast, polished with your notes."
+      },
+      {
+        "icon": "rocket",
+        "title": "Deliver & grow",
+        "text": "Ready-to-post files, on time, every time."
+      }
+    ]
+  },
+  "studio": {
+    "badge": "The studio",
+    "title": "One editor today. A full *studio* _tomorrow_.",
+    "text": "Every project is handled by a dedicated editor, and the team is growing. Here is who is on it now, and who is joining next.",
+    "people": [
+      {
+        "role": "Founder & Lead Editor",
+        "name": "Your Name",
+        "text": "Story, pacing and hooks on every project.",
+        "src": "",
+        "tone": 0,
+        "here": true
+      },
+      {
+        "role": "Motion Designer",
+        "name": "Joining soon",
+        "text": "Titles, UI motion and explainers.",
+        "src": "",
+        "tone": 4,
+        "here": false
+      },
+      {
+        "role": "Colorist & Sound",
+        "name": "Joining soon",
+        "text": "Colour grade, mix and sound design.",
+        "src": "",
+        "tone": 8,
+        "here": false
+      },
+      {
+        "role": "Producer & Strategist",
+        "name": "Joining soon",
+        "text": "Content planning and client success.",
+        "src": "",
+        "tone": 6,
+        "here": false
+      }
+    ],
+    "join": "Want to join the team? Send your work."
+  },
+  "tools": [
+    "Premiere Pro",
+    "After Effects",
+    "DaVinci Resolve",
+    "Photoshop",
+    "CapCut",
+    "Figma",
+    "ChatGPT",
+    "HeyGen",
+    "Notion",
+    "Zapier"
+  ],
+  "work": {
+    "badge": "Our work",
+    "title": "Explore our *video* *editing* _work_",
+    "shortLabel": "Short Form & Brand Videos",
+    "longLabel": "Long Form Videos",
+    "more": "Explore more works",
+    "featured": 8
+  },
+  "ui": {
+    "book": {
+      "button": "Book a 20-mins call",
+      "popupTitle": "Book a call",
+      "popupSub": "The first call is always with {name}"
+    },
+    "hero": {
+      "slots": "Hurry, only *{n} slots* left this month.",
+      "note": "*Share your files*, I plan the edit. *First draft in 48 hours.*"
+    },
+    "footer": {
+      "studio": "Studio",
+      "legal": "Legal",
+      "follow": "Follow",
+      "contact": "Contact"
+    },
+    "form": {
+      "name": "Name",
+      "namePh": "Jane Smith",
+      "email": "Email",
+      "emailPh": "jane@example.com",
+      "service": "What kind of video do you need?",
+      "select": "Select...",
+      "budget": "What's your budget range?",
+      "vision": "Share your vision",
+      "visionPh": "Tell us about your channel, your style and your goals",
+      "submit": "Submit your request",
+      "thanks": "Thank you!"
+    },
+    "work": {
+      "back": "Back",
+      "title": "Every edit, in *one* _place_",
+      "tabShort": "Short form",
+      "tabLong": "Long form"
+    }
+  }
+}

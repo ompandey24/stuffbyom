@@ -1,0 +1,28 @@
+[build]
+  command = "npm run build:site"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "20"
+
+[functions]
+  directory = "netlify/functions"
+  included_files = ["admin/auth.js"]
+
+[[redirects]]
+  from = "/api/*"
+  to = "/.netlify/functions/admin?path=:splat"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/admin"
+  to = "/admin/index.html"
+  status = 200
+
+[[headers]]
+  for = "/admin/*"
+  [headers.values]
+    Cache-Control = "no-store"
+    X-Frame-Options = "DENY"
+    X-Robots-Tag = "noindex, nofollow"

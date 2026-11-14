@@ -1,0 +1,889 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Admin</title>
+<style>
+@font-face { font-family: ZT; src: url(/zt-nature.ttf); font-weight: 100 900; }
+:root { --bg: #f3f3ee; --card: #fff; --ink: #111; --mute: #6d6d66; --line: #e3e3da; --lime: #c9f23a; --lime2: #b4dd1f; --red: #d9382f; --green: #1f9d55; --blue: #2f6fe0; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body { margin: 0; font: 15px/1.45 ZT, system-ui, sans-serif; background: var(--bg); color: var(--ink); display: flex; flex-direction: column; overflow: hidden; }
+button { font: inherit; cursor: pointer; }
+input, textarea, select { font: inherit; color: inherit; }
+
+/* top bar */
+.top { height: 60px; flex: none; display: flex; align-items: center; gap: 12px; padding: 0 18px; background: #fff; border-bottom: 1px solid var(--line); }
+.brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 17px; letter-spacing: -0.02em; }
+.brand i { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 9px; background: var(--ink); color: var(--lime); font-style: normal; font-size: 15px; }
+.status { margin-left: 10px; font-size: 13px; color: var(--mute); display: inline-flex; align-items: center; gap: 6px; }
+.status::before { content: ''; width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
+.status.dirty::before { background: #e8a100; }
+.status.err::before { background: var(--red); }
+.status.err { color: var(--red); }
+.sp { flex: 1; }
+.btn { border: 1px solid var(--line); background: #fff; border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: 14px; display: inline-flex; align-items: center; gap: 7px; transition: background .15s, transform .1s; white-space: nowrap; }
+.btn:hover { background: #f6f6f1; }
+.btn:active { transform: scale(0.97); }
+.btn.lime { background: var(--lime); border-color: var(--lime2); }
+.btn.lime:hover { background: var(--lime2); }
+.btn.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn.dark:hover { background: #2a2a2a; }
+.btn.sm { padding: 5px 11px; font-size: 13px; }
+.btn.red { color: var(--red); }
+.btn:disabled { opacity: .5; cursor: default; }
+
+/* layout */
+.layout { flex: 1; min-height: 0; display: flex; }
+.side { width: 236px; flex: none; overflow: auto; padding: 14px 10px 30px; background: #fafaf6; border-right: 1px solid var(--line); }
+.side h6 { margin: 18px 10px 6px; font-size: 11px; letter-spacing: 0.09em; text-transform: uppercase; color: var(--mute); font-weight: 700; }
+.side h6:first-child { margin-top: 4px; }
+.nav { display: flex; align-items: center; gap: 9px; width: 100%; text-align: left; padding: 8px 10px; border: 0; background: none; border-radius: 10px; font-size: 14.5px; font-weight: 500; }
+.nav:hover { background: #efefe8; }
+.nav.on { background: var(--ink); color: #fff; }
+.nav .n { margin-left: auto; font-size: 12px; color: var(--mute); }
+.nav.on .n { color: #bbb; }
+.main { flex: 1; min-width: 0; overflow: auto; padding: 26px 30px 90px; }
+.wrap { max-width: 860px; margin: 0 auto; }
+.prev { width: 400px; flex: none; display: none; flex-direction: column; border-left: 1px solid var(--line); background: #fff; }
+.prev.on { display: flex; }
+.prev-h { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--line); font-weight: 600; font-size: 13.5px; }
+.prev iframe { flex: 1; border: 0; width: 100%; background: #fff; }
+.prev .none { padding: 24px; color: var(--mute); font-size: 14px; }
+
+/* editor */
+h1 { margin: 0 0 4px; font-size: 28px; letter-spacing: -0.03em; font-weight: 700; }
+.lead { margin: 0 0 20px; color: var(--mute); max-width: 640px; }
+.tip { margin: 0 0 18px; padding: 11px 14px; border-radius: 12px; background: #f0f8cf; border: 1px solid #dcec92; font-size: 14px; }
+.field { margin: 0 0 14px; }
+.field > label, .lab { display: block; margin: 0 0 5px; font-size: 13px; font-weight: 700; color: #333; }
+.hint { margin-top: 4px; font-size: 12.5px; color: var(--mute); }
+input[type=text], input[type=number], input[type=url], input[type=password], textarea, select { width: 100%; padding: 9px 12px; border: 1px solid var(--line); border-radius: 10px; background: #fff; outline: none; transition: border-color .15s, box-shadow .15s; }
+textarea { resize: vertical; min-height: 42px; line-height: 1.4; }
+input:focus, textarea:focus, select:focus { border-color: #9bc400; box-shadow: 0 0 0 3px rgba(201, 242, 58, 0.35); }
+input[type=color] { width: 54px; height: 38px; padding: 2px; border: 1px solid var(--line); border-radius: 10px; background: #fff; }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+fieldset { margin: 0 0 16px; padding: 14px 16px 4px; border: 1px solid var(--line); border-radius: 14px; background: #fff; min-width: 0; }
+legend { padding: 0 8px; font-weight: 700; font-size: 13px; }
+.card { margin: 0 0 10px; border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; }
+.card.dragging { opacity: .4; }
+.card.before { box-shadow: 0 -3px 0 var(--lime2); }
+.card.after { box-shadow: 0 3px 0 var(--lime2); }
+.ch { display: flex; align-items: center; gap: 10px; padding: 9px 10px; cursor: pointer; user-select: none; }
+.ch:hover { background: #fafaf6; }
+.grip { cursor: grab; color: #aaa; padding: 2px 4px; font-size: 16px; letter-spacing: -2px; }
+.ct { min-width: 0; flex: 1; }
+.ct b { display: block; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ct span { display: block; font-size: 12.5px; color: var(--mute); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.cth { flex: none; width: 46px; height: 60px; border-radius: 8px; background: linear-gradient(160deg, #e8e8df, #cfcfc4) center / cover no-repeat; border: 1px solid var(--line); }
+.cth.wide { width: 86px; height: 50px; }
+.ib { width: 30px; height: 30px; display: grid; place-items: center; border: 0; background: none; border-radius: 8px; color: #555; font-size: 15px; }
+.ib:hover { background: #ececE4; color: var(--ink); }
+.ib.x:hover { background: #fde3e1; color: var(--red); }
+.ib:disabled { opacity: .25; cursor: default; }
+.cb { padding: 4px 16px 6px; border-top: 1px solid var(--line); }
+.cb .field:first-child { margin-top: 14px; }
+.chev { transition: transform .2s; color: #999; font-size: 12px; }
+.card.open .chev { transform: rotate(90deg); }
+.chip { display: inline-block; padding: 1px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 700; background: #eee; color: #555; }
+.chip.ok { background: #dcf5e4; color: #167a42; }
+.chip.warn { background: #fff0cc; color: #8a6200; }
+.chip.no { background: #eee; color: #777; }
+.addrow { display: flex; gap: 8px; margin: 4px 0 18px; flex-wrap: wrap; }
+.quick { display: flex; gap: 8px; margin: 0 0 18px; padding: 14px; border: 2px dashed #d3d3c6; border-radius: 16px; background: #fff; flex-wrap: wrap; }
+.quick input { flex: 1; min-width: 220px; }
+.srow { display: flex; gap: 6px; margin: 0 0 8px; align-items: center; }
+.srow input { flex: 1; }
+.inl { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px; margin: 0 0 8px; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+.inl input { width: 160px; flex: 1 1 130px; }
+.empty { padding: 26px; text-align: center; color: var(--mute); border: 2px dashed #d9d9cd; border-radius: 16px; margin-bottom: 14px; }
+
+.pubstat { margin-left: 4px; padding: 3px 10px; border-radius: 999px; font-size: 12.5px; font-weight: 700; display: none; white-space: nowrap; }
+.pubstat.ok { display: inline-block; background: #dcf5e4; color: #167a42; }
+.pubstat.old { display: inline-block; background: #fff0cc; color: #8a6200; }
+.pubstat.work { display: inline-block; background: #e3ecff; color: #2450b5; }
+.auto { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; color: var(--mute); cursor: pointer; white-space: nowrap; }
+.top .btn { padding: 7px 13px; }
+.top { height: auto; min-height: 60px; flex-wrap: wrap; gap: 6px 9px; padding: 8px 14px; }
+.brand, .status { white-space: nowrap; }
+.top .sp { min-width: 4px; }
+
+/* media field */
+.media { display: flex; gap: 8px; align-items: center; }
+.mp { flex: none; width: 52px; height: 52px; border-radius: 10px; border: 1px solid var(--line); background: #f0f0e8 center / cover no-repeat; display: grid; place-items: center; font-size: 20px; overflow: hidden; }
+.media input { flex: 1; min-width: 0; }
+
+/* modal + toast */
+.veil { position: fixed; inset: 0; z-index: 50; background: rgba(15, 15, 12, 0.5); display: grid; place-items: center; padding: 20px; backdrop-filter: blur(3px); }
+.modal { width: min(560px, 100%); max-height: 86vh; overflow: auto; background: #fff; border-radius: 20px; padding: 22px 24px; box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3); }
+.modal h2 { margin: 0 0 6px; font-size: 21px; letter-spacing: -0.02em; }
+.modal p { margin: 0 0 14px; color: #555; }
+.modal .acts { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap; }
+pre.log { margin: 12px 0 0; max-height: 200px; overflow: auto; padding: 10px; border-radius: 10px; background: #111; color: #bfe; font: 12px/1.4 Consolas, monospace; white-space: pre-wrap; }
+.bar { height: 8px; border-radius: 99px; background: #eee; overflow: hidden; margin: 12px 0; }
+.bar i { display: block; height: 100%; width: 40%; background: var(--lime2); border-radius: 99px; animation: slide 1.1s ease-in-out infinite; }
+.bar.done i { animation: none; width: 100%; }
+@keyframes slide { 0% { margin-left: -40%; } 100% { margin-left: 100%; } }
+.toasts { position: fixed; right: 18px; bottom: 18px; z-index: 60; display: grid; gap: 8px; }
+.toast { padding: 11px 16px; border-radius: 12px; background: var(--ink); color: #fff; font-size: 14px; box-shadow: 0 10px 30px rgba(0, 0, 0, .25); max-width: 340px; animation: pop .25s ease; }
+.toast.err { background: var(--red); }
+.toast .pb { height: 4px; border-radius: 9px; background: #444; margin-top: 8px; overflow: hidden; }
+.toast .pb i { display: block; height: 100%; background: var(--lime); width: 0; }
+@keyframes pop { from { transform: translateY(10px); opacity: 0; } }
+.mgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 12px; }
+.mcard { border: 1px solid var(--line); border-radius: 14px; background: #fff; overflow: hidden; }
+.mcard .mi { height: 120px; background: #eee center / cover no-repeat; display: grid; place-items: center; font-size: 30px; }
+.mcard .mb { padding: 9px 10px; font-size: 12.5px; }
+.mcard .mb b { display: block; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 12.5px; }
+.divider { display: flex; align-items: center; gap: 10px; margin: 18px 0 14px; font-size: 13px; font-weight: 700; color: #3d5200; }
+.divider::before, .divider::after { content: ''; flex: 1; height: 2px; background: var(--lime2); border-radius: 2px; }
+.divider.home { margin-top: 4px; }
+.quick select { width: auto; flex: none; font-weight: 600; }
+.hosted #bPrev, .hosted #bSave, .hosted .auto, .hosted #prev { display: none !important; }
+.down { position: fixed; top: 0; left: 0; right: 0; z-index: 200; padding: 10px 16px; background: #d9382f; color: #fff; font-weight: 600; text-align: center; font-size: 14px; }
+.lock { position: fixed; inset: 0; z-index: 100; display: grid; place-items: center; padding: 20px; background: var(--bg); }
+.lock-card { width: min(380px, 100%); background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 28px 26px; box-shadow: 0 24px 60px rgba(0, 0, 0, 0.08); text-align: center; }
+.lock-card .brand { justify-content: center; margin-bottom: 6px; }
+.lock-card p { margin: 0 0 18px; color: var(--mute); font-size: 14px; }
+.lock-card input { margin-bottom: 10px; text-align: center; font-size: 16px; }
+.lock-err { min-height: 20px; margin: 0 0 8px; color: var(--red); font-size: 13.5px; font-weight: 600; }
+.sec { margin: 0 0 18px; padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; }
+.sec h3 { margin: 0 0 4px; font-size: 15px; }
+.sec .field { margin-bottom: 10px; }
+.qr { display: grid; place-items: center; padding: 10px; background: #fff; border: 1px solid var(--line); border-radius: 12px; margin: 10px 0; }
+.keybox { font: 600 14px/1.4 Consolas, monospace; letter-spacing: .08em; word-break: break-all; padding: 8px 10px; background: #f3f3ee; border-radius: 8px; user-select: all; }
+@media (max-width: 1250px) { .prev.on { position: fixed; right: 0; top: 60px; bottom: 0; z-index: 20; box-shadow: -20px 0 50px rgba(0,0,0,.15); } }
+@media (max-width: 820px) { .side { width: 70px; } .nav span.l, .side h6, .nav .n { display: none; } .main { padding: 18px 14px 80px; } .row2 { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><i>&#9998;</i> Website Admin</div>
+  <span class="status" id="status">Loading...</span>
+  <span class="pubstat" id="pubstat"></span>
+  <span class="sp"></span>
+  <a class="btn" id="bSite" target="_blank" href="http://localhost:3900/" title="Open your website with the latest changes">&#127760; Website</a>
+  <button class="btn" id="bPrev">&#128065; Preview</button>
+  <button class="btn" id="bHist">&#8634; History</button>
+  <button class="btn" id="bSec">&#128274; Security</button>
+  <button class="btn" id="bSave">Save</button>
+  <label class="auto" title="After you stop editing for 20 seconds, the final website (the Portfolio-Delivery folder) is rebuilt by itself"><input type="checkbox" id="autoPub" checked> Auto-update</label>
+  <button class="btn lime" id="bPub">&#128640; Publish</button>
+</header>
+<div class="layout">
+  <nav class="side" id="side"></nav>
+  <main class="main" id="main"><div class="wrap" id="pane"></div></main>
+  <aside class="prev" id="prev">
+    <div class="prev-h">Live preview <span class="sp"></span>
+      <button class="btn sm" id="pReload">&#8635; Reload</button>
+      <a class="btn sm" id="pOpen" target="_blank" href="#">Open &#8599;</a>
+    </div>
+    <iframe id="frame" title="Live preview"></iframe>
+  </aside>
+</div>
+<div class="toasts" id="toasts"></div>
+
+<script>
+/* ---------------- helpers ---------------- */
+const $ = (s, r = document) => r.querySelector(s);
+function h(tag, props, ...kids) {
+  const e = document.createElement(tag);
+  if (props) for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
+    if (k === 'class') e.className = v;
+    else if (k === 'style' && typeof v === 'object') Object.assign(e.style, v);
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (k === 'html') e.innerHTML = v;
+    else if (k === 'value') e.value = v;
+    else if (k in e) { try { e[k] = v; } catch { e.setAttribute(k, v); } }
+    else e.setAttribute(k, v);
+  }
+  for (const kid of kids.flat(3)) if (kid != null && kid !== false) e.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+  return e;
+}
+async function api(url, opts = {}) {
+  const r = await fetch(url, { ...opts, headers: { 'X-Admin': '1', ...(opts.headers || {}) } });
+  const t = await r.text(); let j; try { j = JSON.parse(t); } catch { j = t; }
+  if (!r.ok) { if (r.status === 401 && j && j.auth) showLogin('Please log in again.'); throw new Error((j && j.error) || t || r.status); }
+  return j;
+}
+function toast(msg, err, ms = 3200) {
+  const t = h('div', { class: 'toast' + (err ? ' err' : '') }, msg);
+  $('#toasts').append(t); if (ms) setTimeout(() => t.remove(), ms); return t;
+}
+const clone = (o) => JSON.parse(JSON.stringify(o));
+const humanize = (k) => String(k).replace(/([A-Z])/g, ' $1').replace(/^./, (c) => c.toUpperCase());
+const fmtSize = (n) => n > 1e6 ? (n / 1e6).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1e3)) + ' KB';
+
+/* ---------------- state ---------------- */
+let site = null, section = 'reels', ver = 0, savedVer = 0, saving = false, timer = null, addWhere = 'top';
+const openMap = new WeakMap();
+const get = (p) => p.reduce((o, k) => (o == null ? o : o[k]), site);
+function setStatus(txt, cls = '') { const s = $('#status'); s.textContent = txt; s.className = 'status ' + cls; }
+/* hosted = the admin runs on the internet (changes are kept as a draft until you press Publish).
+   local = the admin runs on your PC (changes are saved at once). */
+let hosted = false;
+const DRAFT = 'adm-draft';
+function touch() {
+  ver++;
+  if (hosted) {
+    setStatus('Changes not published yet', 'dirty'); setPub('old', 'Not published yet');
+    try { localStorage.setItem(DRAFT, JSON.stringify(site)); } catch {}
+    return;
+  }
+  setStatus('Unsaved changes', 'dirty'); clearTimeout(timer); timer = setTimeout(save, 900);
+}
+function setv(p, v) { get(p.slice(0, -1))[p[p.length - 1]] = v; touch(); }
+async function save(force) {
+  clearTimeout(timer);
+  if (hosted && !force) return; // online: only Publish writes to the website
+  if (saving) { timer = setTimeout(() => save(force), 400); return; }
+  if (ver === savedVer) return;
+  saving = true; const my = ver; setStatus(hosted ? 'Publishing...' : 'Saving...', 'dirty');
+  try {
+    await api('/api/site', { method: 'PUT', body: JSON.stringify(site) });
+    savedVer = my;
+    if (hosted) { try { localStorage.removeItem(DRAFT); } catch {} setStatus('Published', ''); setPub('ok', 'Published, live in about 1 minute'); }
+    else { setStatus(ver === savedVer ? 'All changes saved' : 'Unsaved changes', ver === savedVer ? '' : 'dirty'); onSaved(); }
+  } catch (e) { setStatus('Not saved: ' + e.message, 'err'); toast('Could not save: ' + e.message, true, 6000); }
+  saving = false;
+  if (!hosted && ver !== savedVer && !timer) timer = setTimeout(save, 400);
+}
+addEventListener('beforeunload', (e) => { if (ver !== savedVer) { e.preventDefault(); e.returnValue = ''; } });
+addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 's') { e.preventDefault(); if (!hosted) save(); } });
+
+/* ---------------- section list ---------------- */
+const NAV = [
+  ['Videos', [['reels', 'Short videos', '\u{1F4F1}'], ['longs', 'Long videos', '\u{1F3AC}'], ['work', 'Work section text', '\u{1F5BC}']]],
+  ['Home page', [['hero', 'Top of page (hero)', '\u{1F3E0}'], ['clients', 'Happy clients', '\u{1F600}'], ['pinboard', 'Testimonials', '\u{1F4AC}'], ['steps', 'Your photo & steps', '\u{1F9D1}'], ['socials', 'Social links', '\u{1F517}'], ['stats', 'Numbers bar', '\u{1F4C8}'], ['tools', 'Tools you use', '\u{1F6E0}'], ['compare', 'Why us', '\u{2696}'], ['services', 'Services', '\u{2728}'], ['scales', 'How it works', '\u{1F4A1}'], ['faq', 'FAQ', '\u{2753}'], ['contact', 'Contact form', '\u{2709}'], ['cta', 'Last call-to-action', '\u{1F4E3}'], ['footer', 'Footer', '\u{1F9BF}']]],
+  ['Whole site', [['brand', 'Name, email & links', '\u{1F3F7}'], ['navLinks', 'Top menu', '\u{2630}'], ['ui', 'Buttons & small texts', '\u{1F524}']]],
+  ['Files', [['_media', 'Uploaded files', '\u{1F4C1}']]],
+  ['Not on the site now', [['studio', 'Studio / team', '\u{1F465}'], ['pricing', 'Pricing', '\u{1F4B2}']]],
+];
+const HELP = {
+  reels: ['Short videos', 'Vertical reels / shorts. The first few show on the home page, the rest on the "Explore more works" page. Drag to reorder.'],
+  longs: ['Long videos', 'YouTube-style wide videos. The first few show on the home page, the rest on the "Explore more works" page.'],
+  work: ['Work section text', 'Headings of the video section. "Featured" is how many videos of each type show on the home page.'],
+  hero: ['Top of page', 'The first screen: heading, buttons, the 3 phone pictures and the small floating chips.'],
+  clients: ['Happy clients', 'The round faces under the main heading. Hover one on the site to see the name and role. Upload each person\'s photo.'],
+  pinboard: ['Testimonials', 'The pinboard of review notes people can drag around. Add a face photo, or upload a screenshot of the client\'s message (the screenshot replaces the text).'],
+  steps: ['Your photo & steps', 'Your photo card and the four process steps beside it.'],
+  socials: ['Social links', 'Icons under your photo. Leave a link empty to hide... (empty Email opens your main email).'],
+  stats: ['Numbers bar', 'The scrolling strip of numbers under the hero.'],
+  tools: ['Tools you use', 'The scrolling pills of software names.'],
+  compare: ['Why us', 'The 3-column comparison. Turn on "Good" for the column you want highlighted.'],
+  services: ['Services', 'Each service card. "Icon" picks the little picture.'],
+  scales: ['How it works', 'Four process cards. These have fixed pictures so you can edit the words but not add or remove cards.'],
+  faq: ['FAQ', 'Questions and answers. Add, delete or drag to reorder.'],
+  contact: ['Contact form', 'Heading and the dropdown choices of the form.'],
+  cta: ['Last call-to-action', 'The big heading near the footer.'],
+  footer: ['Footer', 'Footer link names.'],
+  bigWords: ['Scrolling big words', 'The long line of words that scrolls across the page.'],
+  brand: ['Name, email & links', 'Your brand name, email, phone, social links and your Calendly link for the "Book a call" popup.'],
+  navLinks: ['Top menu', 'The menu links. Use #work, #services, #faq etc. for page sections, or a full https:// link.'],
+  ui: ['Buttons & small texts', 'Every small word on the site that is not in another section: the Book a call button, the "Hurry, only 3 slots" line, form labels, footer headings and the Explore more page words. Use {n} and {name} exactly as written, and *stars* to make words bold.'],
+  studio: ['Studio / team', 'This section is turned off on the website for now.'],
+  pricing: ['Pricing', 'This section is turned off on the website for now.'],
+};
+const TITLE_TIP = 'Tip: put *stars* around a word to highlight it in lime. Example: Edits that make people *stop* scrolling';
+
+const HIDE = new Set(['tone', 'emoji']);
+// text that exists in the data file but is not shown anywhere on the site any more
+const HIDE_PATHS = new Set(['hero.text', 'hero.ring', 'hero.badge', 'contact.bookTitle', 'contact.bookText', 'pinboard.hint', 'pinboard.cardTitle', 'pinboard.cardSub', 'cta.button']);
+const FIXED = new Set(['hero.phones', 'hero.chips', 'scales.cards', 'scales.chips']);
+const MEDIA = new Set(['src', 'thumb', 'img']);
+const ICONS = {
+  'services.items.icon': ['phone', 'video', 'mic', 'ad', 'trend', 'spark', 'user', 'bolt', 'scissors', 'image'],
+  'steps.items.icon': ['call', 'file', 'clap', 'rocket'],
+  'socials.icon': ['instagram', 'linkedin', 'x', 'youtube', 'tiktok', 'email', 'behance'],
+};
+const LABEL = {
+  title: 'Heading', sub: 'Small text under heading', text: 'Text', badge: 'Small badge', name: 'Name', role: 'Role', src: 'Image / photo', thumb: 'Cover image', img: 'Image',
+  embed: 'Video link', href: 'Link', icon: 'Icon', hi: 'Greeting', quote: 'Review text', color: 'Pin colour', q: 'Question', a: 'Answer', cta: 'Button text', tag: 'Small tag', price: 'Price',
+  views: 'Views', likes: 'Likes', primary: 'Main button', secondary: 'Second button', slots: 'Slots left this month', ring: 'Rotating ring text', phones: 'Phone pictures (3)', chips: 'Floating chips',
+  featured: 'How many show on the home page (per type)', shortLabel: 'Short videos label', longLabel: 'Long videos label', more: '"Explore more" button', count: 'Count text', label: 'Label',
+  center: 'Centre logo / photo', list: 'People', calendly: 'Calendly link (opens in the Book a call popup)', instagram: 'Instagram link', youtube: 'YouTube link', tag_: 'Tagline', services: 'Choices in "What kind of video"',
+  budgets: 'Budget choices', bookTitle: 'Side title', bookText: 'Side text', notes: 'Review notes', cardTitle: 'Card title', cardSub: 'Card text', hint: 'Hint', good: 'Highlight this column', features: 'Features',
+  items: 'Items', columns: 'Columns', cards: 'Cards', chat: 'Chat messages', side: 'Side (left / right)', company: 'Studio links', legal: 'Legal links', plans: 'Plans', people: 'People', here: 'Is here now', join: 'Join text', note: 'Note',
+};
+const HINT = {
+  title: TITLE_TIP,
+  embed: 'Paste a YouTube, Google Drive or Vimeo link (or a direct .mp4 link).',
+  views: 'Shown when someone hovers the video, for example 2.4M',
+  likes: 'For example 186K',
+  href: 'A full link starting with https://',
+  calendly: 'Example: https://calendly.com/yourname/20min',
+  slots: 'Shown as "Hurry, only 3 slots left this month".',
+};
+const LABEL_AT = {
+  'clients.list.src': 'Client photo (the round picture)', 'clients.list.img': 'Small emoji sticker on the photo', 'clients.center.src': 'Centre logo / photo',
+  'pinboard.notes.src': 'Face photo (optional)', 'pinboard.notes.img': 'Chat screenshot (replaces the review text)', 'hero.phones.src': 'Phone cover picture', 'steps.photo.src': 'Your photo',
+};
+Object.assign(LABEL_AT, {
+  'ui.book': 'Book a call', 'ui.book.button': 'Button text (top menu and footer)', 'ui.book.popupTitle': 'Popup title', 'ui.book.popupSub': 'Popup small line ({name} = your brand name)',
+  'ui.hero': 'Top of page', 'ui.hero.slots': 'Slots line ({n} = the number from "Top of page")', 'ui.hero.note': 'Line under the buttons (*stars* = bold)',
+  'ui.footer': 'Footer headings', 'ui.footer.studio': 'First column', 'ui.footer.legal': 'Second column', 'ui.footer.follow': 'Third column', 'ui.footer.contact': 'Fourth column',
+  'ui.form': 'Contact form words', 'ui.form.name': 'Name label', 'ui.form.namePh': 'Name example', 'ui.form.email': 'Email label', 'ui.form.emailPh': 'Email example', 'ui.form.service': 'Video type question', 'ui.form.select': 'Dropdown "choose" text',
+  'ui.form.budget': 'Budget question', 'ui.form.vision': 'Message label', 'ui.form.visionPh': 'Message example', 'ui.form.submit': 'Send button', 'ui.form.thanks': 'Button text after sending',
+  'ui.work': 'Explore more page', 'ui.work.back': 'Back link', 'ui.work.title': 'Heading (*word* = lime highlight)', 'ui.work.tabShort': 'Short tab', 'ui.work.tabLong': 'Long tab',
+});
+const labelFor = (k) => LABEL[k] || humanize(k);
+
+/* ---------------- uploads ---------------- */
+function xhrUpload(file, label) {
+  return new Promise((resolve, reject) => {
+    const t = toast('', false, 0);
+    t.append(h('div', null, 'Uploading ' + label + '...'), h('div', { class: 'pb' }, h('i')));
+    const bar = $('i', t);
+    const x = new XMLHttpRequest();
+    x.open('POST', '/api/upload?name=' + encodeURIComponent(file.name));
+    x.setRequestHeader('X-Admin', '1');
+    x.setRequestHeader('Content-Type', 'application/octet-stream');
+    x.upload.onprogress = (e) => { if (e.lengthComputable) bar.style.width = Math.round((e.loaded / e.total) * 100) + '%'; };
+    x.onload = () => { t.remove(); let j; try { j = JSON.parse(x.responseText); } catch { j = {}; } x.status === 200 ? resolve(j) : reject(new Error(j.error || 'Upload failed')); };
+    x.onerror = () => { t.remove(); reject(new Error('Upload failed')); };
+    x.send(file);
+  });
+}
+async function optimizeImage(file) {
+  if (!/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
+  try {
+    const bmp = await createImageBitmap(file);
+    const s = Math.min(1, 1600 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas'); c.width = Math.round(bmp.width * s); c.height = Math.round(bmp.height * s);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    const blob = await new Promise((r) => c.toBlob(r, 'image/webp', 0.86));
+    if (!blob || blob.size >= file.size) return file;
+    return new File([blob], file.name.replace(/\.\w+$/, '') + '.webp', { type: 'image/webp' });
+  } catch { return file; }
+}
+async function thumbFromVideo(file) {
+  return new Promise((resolve) => {
+    const url = URL.createObjectURL(file); const v = document.createElement('video');
+    v.muted = true; v.preload = 'auto'; v.playsInline = true; v.src = url;
+    const done = (blob) => { URL.revokeObjectURL(url); resolve(blob); };
+    const t = setTimeout(() => done(null), 9000);
+    v.onerror = () => { clearTimeout(t); done(null); };
+    v.onloadeddata = () => { v.currentTime = Math.min(1, (v.duration || 2) / 3); };
+    v.onseeked = () => {
+      clearTimeout(t);
+      const s = Math.min(1, 900 / Math.max(v.videoWidth, v.videoHeight));
+      const c = document.createElement('canvas'); c.width = Math.round(v.videoWidth * s); c.height = Math.round(v.videoHeight * s);
+      c.getContext('2d').drawImage(v, 0, 0, c.width, c.height);
+      c.toBlob((b) => done(b), 'image/webp', 0.85);
+    };
+  });
+}
+function noVideoUpload() {
+  if (!hosted) return false;
+  toast('Online, videos go through a link: upload the video to YouTube (or Google Drive) and paste its link here. Pictures can still be uploaded.', false, 8000);
+  return true;
+}
+function pickFile(accept) {
+  return new Promise((resolve) => {
+    const i = h('input', { type: 'file', accept, onchange: () => resolve(i.files[0] || null) });
+    i.click();
+  });
+}
+const isVideoUrl = (u) => /\.(mp4|webm|mov|m4v)(\?|$)/i.test(u || '');
+
+/* ---------------- video links ---------------- */
+function parseVideoLink(raw) {
+  const u = (raw || '').trim(); if (!u) return { embed: '', src: '' };
+  let m;
+  if ((m = u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/|v\/))([\w-]{11})/))) return { embed: 'https://www.youtube.com/embed/' + m[1], src: '', thumb: 'https://i.ytimg.com/vi/' + m[1] + '/hqdefault.jpg', auto: 'yt' };
+  if ((m = u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:.*&)?id=)([\w-]+)/))) return { embed: 'https://drive.google.com/file/d/' + m[1] + '/preview', src: '', thumb: 'https://drive.google.com/thumbnail?id=' + m[1] + '&sz=w800', auto: 'drive' };
+  if ((m = u.match(/vimeo\.com\/(?:video\/)?(\d+)/))) return { embed: 'https://player.vimeo.com/video/' + m[1], src: '' };
+  if ((m = u.match(/instagram\.com\/(reel|p|tv)\/([\w-]+)/))) return { embed: 'https://www.instagram.com/' + m[1] + '/' + m[2] + '/embed', src: '' };
+  if (isVideoUrl(u)) return { embed: '', src: u };
+  return { embed: u, src: '' };
+}
+const isAutoThumb = (t) => !t || /^https:\/\/(i\.ytimg\.com|drive\.google\.com\/thumbnail)/.test(t);
+const hostName = (v) => v.embed ? (/youtube/.test(v.embed) ? 'YouTube' : /drive\.google/.test(v.embed) ? 'Google Drive' : /vimeo/.test(v.embed) ? 'Vimeo' : /instagram/.test(v.embed) ? 'Instagram' : 'Link') : v.src ? 'Uploaded file' : '';
+
+/* ---------------- rendering ---------------- */
+function rerender() { const m = $('#main'); const y = m.scrollTop; renderPane(); m.scrollTop = y; }
+function move(arr, from, to) { if (to < 0 || to >= arr.length || from === to) return; const [it] = arr.splice(from, 1); arr.splice(to, 0, it); touch(); rerender(); }
+function blankLike(o) {
+  if (Array.isArray(o)) return typeof o[0] === 'string' || o.length === 0 ? [] : [blankLike(o[0])];
+  if (o && typeof o === 'object') { const r = {}; for (const [k, v] of Object.entries(o)) r[k] = k === 'tone' ? Math.floor(Math.random() * 12) : (k === 'icon' || k === 'color' || k === 'kind' || k === 'side') ? v : blankLike(v); return r; }
+  if (typeof o === 'number') return 0;
+  if (typeof o === 'boolean') return false;
+  return '';
+}
+let dragging = null;
+function cardShell({ arr, i, path, title, sub, thumb, wide, body, fixed, defOpen, extra }) {
+  const item = arr[i];
+  const isOpen = openMap.has(item) ? openMap.get(item) : defOpen;
+  const card = h('div', { class: 'card' + (isOpen ? ' open' : '') });
+  const bodyEl = h('div', { class: 'cb' }, body);
+  bodyEl.style.display = isOpen ? '' : 'none';
+  const grip = h('span', { class: 'grip', title: 'Drag to reorder' }, '⋮⋮');
+  const head = h('div', { class: 'ch', onclick: (e) => { if (e.target.closest('.ib, .grip')) return; const o = !card.classList.contains('open'); card.classList.toggle('open', o); bodyEl.style.display = o ? '' : 'none'; openMap.set(item, o); } },
+    fixed ? null : grip,
+    thumb !== undefined ? h('div', { class: 'cth' + (wide ? ' wide' : ''), style: thumb ? { backgroundImage: `url("${thumb}")` } : {} }) : null,
+    h('div', { class: 'ct' }, h('b', null, title || 'Untitled'), h('span', null, sub || '')),
+    extra || null,
+    fixed ? null : h('button', { class: 'ib', title: 'Move up', disabled: i === 0, onclick: () => move(arr, i, i - 1) }, '↑'),
+    fixed ? null : h('button', { class: 'ib', title: 'Move down', disabled: i === arr.length - 1, onclick: () => move(arr, i, i + 1) }, '↓'),
+    fixed ? null : h('button', { class: 'ib', title: 'Duplicate', onclick: () => { arr.splice(i + 1, 0, clone(item)); touch(); rerender(); } }, '⧉'),
+    fixed ? null : h('button', { class: 'ib x', title: 'Delete', onclick: () => { if (confirm('Delete "' + (title || 'this item') + '"?')) { arr.splice(i, 1); touch(); rerender(); } } }, '✕'),
+    h('span', { class: 'chev' }, '▶'));
+  card.append(head, bodyEl);
+  if (!fixed) {
+    grip.addEventListener('mousedown', () => { card.draggable = true; });
+    addEventListener('mouseup', () => { card.draggable = false; });
+    card.addEventListener('dragstart', (e) => { dragging = { arr, i }; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', 'x'); setTimeout(() => card.classList.add('dragging'), 0); });
+    card.addEventListener('dragend', () => { dragging = null; card.draggable = false; document.querySelectorAll('.dragging,.before,.after').forEach((n) => n.classList.remove('dragging', 'before', 'after')); });
+    card.addEventListener('dragover', (e) => {
+      if (!dragging || dragging.arr !== arr) return; e.preventDefault();
+      const r = card.getBoundingClientRect(); const after = e.clientY > r.top + r.height / 2;
+      card.classList.toggle('before', !after); card.classList.toggle('after', after);
+    });
+    card.addEventListener('dragleave', () => card.classList.remove('before', 'after'));
+    card.addEventListener('drop', (e) => {
+      if (!dragging || dragging.arr !== arr) return; e.preventDefault();
+      const r = card.getBoundingClientRect(); const after = e.clientY > r.top + r.height / 2;
+      let to = i + (after ? 1 : 0); const from = dragging.i; if (from < to) to--;
+      dragging = null; move(arr, from, to);
+    });
+  }
+  return card;
+}
+
+function mediaField(path, val, opts = {}) {
+  const vid = opts.video;
+  const prev = h('div', { class: 'mp' });
+  const input = h('input', { type: 'text', value: val || '', placeholder: opts.placeholder || (vid ? 'Upload a video file or paste its link' : 'Upload a picture or paste its link') });
+  const paint = () => {
+    const u = input.value.trim(); prev.style.backgroundImage = ''; prev.textContent = '';
+    if (!u) prev.textContent = '\u{1F5BC}'; else if (isVideoUrl(u)) prev.textContent = '\u{1F3AC}'; else prev.style.backgroundImage = `url("${u}")`;
+  };
+  paint();
+  input.addEventListener('input', () => { setv(path, input.value.trim()); paint(); opts.onchange && opts.onchange(input.value.trim()); });
+  const set = (u) => { input.value = u; setv(path, u); paint(); opts.onchange && opts.onchange(u); };
+  const up = h('button', { class: 'btn sm', onclick: async () => {
+    const f = await pickFile(vid ? 'video/*,image/*' : 'image/*'); if (!f) return;
+    try {
+      const out = /^image\//.test(f.type) ? await optimizeImage(f) : f;
+      const r = await xhrUpload(out, out.name); set(r.url); toast('Uploaded');
+      if (opts.onfile) opts.onfile(f, r.url);
+    } catch (e) { toast(e.message, true, 6000); }
+  } }, '⬆ Upload');
+  const clr = h('button', { class: 'ib x', title: 'Remove', onclick: () => set('') }, '✕');
+  return h('div', { class: 'media' }, prev, input, up, clr);
+}
+
+function primitive(path, val, ctx) {
+  const key = path[path.length - 1], pk = path.filter((x) => typeof x !== 'number').join('.');
+  if (typeof val === 'boolean') return h('label', { style: { display: 'flex', gap: '8px', alignItems: 'center' } }, h('input', { type: 'checkbox', checked: val, onchange: (e) => setv(path, e.target.checked) }), 'Yes');
+  if (typeof val === 'number') return h('input', { type: 'number', value: val, oninput: (e) => setv(path, e.target.value === '' ? 0 : Number(e.target.value)) });
+  if (ICONS[pk]) return h('select', { onchange: (e) => setv(path, e.target.value) }, ICONS[pk].map((o) => h('option', { value: o, selected: o === val }, o)));
+  if (key === 'color') return h('input', { type: 'color', value: /^#[0-9a-f]{6}$/i.test(val) ? val : '#888888', oninput: (e) => setv(path, e.target.value) });
+  if (key === 'side') return h('select', { onchange: (e) => setv(path, e.target.value) }, ['left', 'right'].map((o) => h('option', { value: o, selected: o === val }, o)));
+  if (typeof key === 'string' && MEDIA.has(key)) return mediaField(path, val);
+  const long = (val || '').length > 60 || /^(text|a|quote|sub|bookText|cardSub)$/.test(key);
+  if (long) { const t = h('textarea', { value: val || '', rows: 2, oninput: (e) => { setv(path, e.target.value); t.style.height = 'auto'; t.style.height = t.scrollHeight + 2 + 'px'; } }); setTimeout(() => { t.style.height = t.scrollHeight + 2 + 'px'; }); return t; }
+  return h('input', { type: 'text', value: val == null ? '' : val, oninput: (e) => setv(path, e.target.value) });
+}
+
+function renderNode(val, path, key) {
+  if (Array.isArray(val)) return renderArray(val, path);
+  if (val && typeof val === 'object') return renderObject(val, path);
+  return primitive(path, val);
+}
+function renderObject(obj, path) {
+  const box = h('div');
+  for (const k of Object.keys(obj)) {
+    if (HIDE.has(k) || HIDE_PATHS.has([...path, k].join('.'))) continue;
+    const v = obj[k], p = [...path, k];
+    const lab = LABEL_AT[p.filter((x) => typeof x !== 'number').join('.')] || labelFor(k);
+    if (v && typeof v === 'object') {
+      const fs = h('fieldset', null, h('legend', null, lab), renderNode(v, p, k));
+      box.append(fs);
+    } else {
+      const f = h('div', { class: 'field' }, h('label', null, lab), renderNode(v, p, k));
+      if (HINT[k]) f.append(h('div', { class: 'hint' }, HINT[k]));
+      box.append(f);
+    }
+  }
+  return box;
+}
+function itemTitle(it, i, pk) {
+  if (typeof it === 'string') return it;
+  if (pk === 'hero.phones') return 'Phone ' + (i + 1) + (i === 1 ? ' (middle, biggest)' : i === 0 ? ' (left)' : ' (right)');
+  return it.title || it.name || it.q || it.tag || (it.quote ? '“' + it.quote.slice(0, 60) + '”' : '') || it.role || 'Item ' + (i + 1);
+}
+function itemSub(it) {
+  if (typeof it !== 'object') return '';
+  const s = it.role && it.name ? it.role : it.text || it.a || it.name && it.role || it.href || '';
+  return typeof s === 'string' ? s : '';
+}
+function renderArray(arr, path) {
+  const pk = path.filter((x) => typeof x !== 'number').join('.');
+  const fixed = FIXED.has(pk);
+  const box = h('div');
+  const first = arr[0];
+  // list of strings
+  if (arr.length === 0 || typeof first === 'string') {
+    arr.forEach((s, i) => box.append(h('div', { class: 'srow' },
+      h('input', { type: 'text', value: s, oninput: (e) => setv([...path, i], e.target.value) }),
+      fixed ? null : h('button', { class: 'ib', disabled: i === 0, onclick: () => move(arr, i, i - 1) }, '↑'),
+      fixed ? null : h('button', { class: 'ib', disabled: i === arr.length - 1, onclick: () => move(arr, i, i + 1) }, '↓'),
+      fixed ? null : h('button', { class: 'ib x', onclick: () => { arr.splice(i, 1); touch(); rerender(); } }, '✕'))));
+    if (!fixed) box.append(h('button', { class: 'btn sm', onclick: () => { arr.push(''); touch(); rerender(); setTimeout(() => { const ins = box.querySelectorAll('.srow input'); ins[ins.length - 1]?.focus(); }, 30); } }, '+ Add'));
+    return box;
+  }
+  // list of lists (menu links, chip rows)
+  if (Array.isArray(first)) {
+    const tuple = pk === 'navLinks';
+    arr.forEach((row, i) => {
+      const inl = h('div', { class: 'inl' });
+      row.forEach((s, j) => inl.append(h('input', { type: 'text', value: s, placeholder: tuple ? (j === 0 ? 'Name' : '#section or https://link') : '', oninput: (e) => setv([...path, i, j], e.target.value) }),
+        tuple ? null : h('button', { class: 'ib x', onclick: () => { row.splice(j, 1); touch(); rerender(); } }, '✕')));
+      if (!tuple) inl.append(h('button', { class: 'btn sm', onclick: () => { row.push(''); touch(); rerender(); } }, '+'));
+      if (!fixed) inl.append(h('button', { class: 'ib', disabled: i === 0, onclick: () => move(arr, i, i - 1) }, '↑'), h('button', { class: 'ib', disabled: i === arr.length - 1, onclick: () => move(arr, i, i + 1) }, '↓'), h('button', { class: 'ib x', onclick: () => { arr.splice(i, 1); touch(); rerender(); } }, '✕'));
+      box.append(inl);
+    });
+    if (!fixed) box.append(h('button', { class: 'btn sm', onclick: () => { arr.push(tuple ? ['', '#'] : ['']); touch(); rerender(); } }, '+ Add'));
+    return box;
+  }
+  // list of objects: cards
+  arr.forEach((it, i) => {
+    const media = it.src || it.img || it.thumb;
+    box.append(cardShell({ arr, i, path, fixed, defOpen: arr.length <= 4, title: itemTitle(it, i, pk), sub: itemSub(it), thumb: it.src !== undefined || it.img !== undefined ? (it.img && !isVideoUrl(it.img) ? it.img : it.src && !isVideoUrl(it.src) ? it.src : '') : undefined,
+      body: renderObject(it, [...path, i]) }));
+  });
+  if (!fixed) box.append(h('button', { class: 'btn', onclick: () => { const n = blankLike(arr[arr.length - 1]); arr.push(n); openMap.set(n, true); touch(); rerender(); setTimeout(() => { $('#main').scrollTo({ top: $('#main').scrollHeight, behavior: 'smooth' }); }, 30); } }, '+ Add'));
+  return box;
+}
+
+/* ---------------- videos ---------------- */
+function videoCard(arr, i, path, vertical) {
+  const v = arr[i];
+  const ytThumb = () => v.thumb || '';
+  const status = v.embed || v.src ? h('span', { class: 'chip ok' }, hostName(v)) : h('span', { class: 'chip warn' }, 'No video yet');
+  const body = h('div');
+  const title = h('div', { class: 'field' }, h('label', null, 'Title'), h('input', { type: 'text', value: v.title || '', oninput: (e) => setv([...path, i, 'title'], e.target.value) }));
+  // link
+  const link = h('input', { type: 'text', value: v.embed || (isVideoUrl(v.src) && !v.src.startsWith('/uploads/') ? v.src : ''), placeholder: 'Paste a YouTube, Google Drive or Vimeo link' });
+  link.addEventListener('change', () => {
+    const r = parseVideoLink(link.value);
+    v.embed = r.embed; if (r.src) v.src = r.src; else if (r.embed) v.src = '';
+    if (r.thumb && isAutoThumb(v.thumb)) v.thumb = r.thumb;
+    if (!r.embed && !r.src) v.thumb = isAutoThumb(v.thumb) ? '' : v.thumb;
+    touch(); rerender();
+  });
+  const upBtn = h('button', { class: 'btn sm', onclick: async () => {
+    if (noVideoUpload()) return;
+    const f = await pickFile('video/*'); if (!f) return;
+    try {
+      const r = await xhrUpload(f, f.name); v.src = r.url; v.embed = '';
+      if (!v.thumb || isAutoThumb(v.thumb)) { const tb = await thumbFromVideo(f); if (tb) { const rr = await xhrUpload(new File([tb], 'cover.webp', { type: 'image/webp' }), 'cover image'); v.thumb = rr.url; } }
+      touch(); rerender(); toast('Video uploaded');
+    } catch (e) { toast(e.message, true, 6000); }
+  } }, '⬆ Upload video file');
+  body.append(title,
+    h('div', { class: 'field' }, h('label', null, 'Video link'), link, h('div', { class: 'hint' }, 'Paste the link and press Enter. YouTube and Google Drive links also fill the cover picture for you.')),
+    h('div', { class: 'field' }, h('label', null, 'Or upload the video file (MP4)'), h('div', { class: 'srow' }, upBtn, h('span', { class: 'hint' }, v.src && v.src.startsWith('/uploads/') ? 'Using: ' + v.src.replace('/uploads/', '') : 'Keep it under about 30 MB so the site stays fast.'))),
+    h('div', { class: 'field' }, h('label', null, 'Cover picture'), mediaField([...path, i, 'thumb'], v.thumb, { onchange: () => {} }), h('div', { class: 'hint' }, 'The picture people see before they click. Made automatically for YouTube, Drive and uploaded MP4s.')),
+    h('div', { class: 'row2' },
+      h('div', { class: 'field' }, h('label', null, 'Views'), h('input', { type: 'text', value: v.views || '', placeholder: '2.4M', oninput: (e) => setv([...path, i, 'views'], e.target.value) })),
+      h('div', { class: 'field' }, h('label', null, 'Likes'), h('input', { type: 'text', value: v.likes || '', placeholder: '186K', oninput: (e) => setv([...path, i, 'likes'], e.target.value) }))));
+  return cardShell({ arr, i, path, defOpen: false, title: v.title || 'Untitled video', sub: [v.views && v.views + ' views', v.likes && v.likes + ' likes'].filter(Boolean).join('  ·  '), thumb: ytThumb(), wide: !vertical, body, extra: status });
+}
+function renderVideos(key, vertical) {
+  const arr = site[key], path = [key];
+  const box = h('div');
+  const feat = Number(site.work.featured) || 8;
+  box.append(h('div', { class: 'tip' }, `${arr.length} videos. The first ${feat} show on the home page. All of them (including the rest) show on the "Explore more works" page. Drag the ⋮⋮ handle to reorder.`));
+  const quick = h('input', { type: 'text', placeholder: 'Paste a YouTube / Google Drive / Vimeo link here' });
+  const where = h('select', { title: 'Where should the new video go?', onchange: () => { addWhere = where.value; } },
+    h('option', { value: 'top', selected: addWhere === 'top' }, 'Add to: Home page (top)'),
+    h('option', { value: 'end', selected: addWhere === 'end' }, 'Add to: Explore more page (end)'));
+  const addVideo = (init) => {
+    const n = Object.assign({ title: '', embed: '', src: '', thumb: '', tone: Math.floor(Math.random() * 12), views: '', likes: '' }, init);
+    const end = addWhere === 'end'; if (end) arr.push(n); else arr.unshift(n);
+    openMap.set(n, true); touch(); rerender();
+    setTimeout(() => { const cs = [...document.querySelectorAll('.card')]; (end ? cs[cs.length - 1] : cs[0])?.scrollIntoView({ behavior: 'smooth', block: 'center' }); }, 60);
+  };
+  const doAdd = () => { const r = parseVideoLink(quick.value); addVideo({ embed: r.embed, src: r.src, thumb: r.thumb || '', title: 'New video' }); quick.value = ''; };
+  quick.addEventListener('keydown', (e) => { if (e.key === 'Enter') doAdd(); });
+  box.append(h('div', { class: 'quick' }, quick, where,
+    h('button', { class: 'btn dark', onclick: doAdd }, '+ Add video'),
+    h('button', { class: 'btn', onclick: async () => {
+      if (noVideoUpload()) return;
+      const f = await pickFile('video/*'); if (!f) return;
+      try {
+        const r = await xhrUpload(f, f.name); const n = { src: r.url, title: f.name.replace(/\.\w+$/, '').replace(/[-_]+/g, ' ') };
+        const tb = await thumbFromVideo(f); if (tb) { const rr = await xhrUpload(new File([tb], 'cover.webp', { type: 'image/webp' }), 'cover image'); n.thumb = rr.url; }
+        addVideo(n); toast('Video added');
+      } catch (e) { toast(e.message, true, 6000); }
+    } }, '⬆ Upload MP4'),
+    h('span', { class: 'hint', style: { width: '100%' } }, 'Choose where the new video goes, then paste a link or upload a file. To remove a video, open the list below and press ✕.')));
+  if (!arr.length) box.append(h('div', { class: 'empty' }, 'No videos yet. Paste a link above.'));
+  if (arr.length > feat) box.append(h('div', { class: 'divider home' }, 'HOME PAGE ↓ (first ' + feat + ')'));
+  arr.forEach((_, i) => {
+    if (i === feat && arr.length > feat) box.append(h('div', { class: 'divider' }, 'EXPLORE MORE PAGE ↓ (these show only on the "Explore more works" page)'));
+    box.append(videoCard(arr, i, path, vertical));
+  });
+  return box;
+}
+
+/* ---------------- media library ---------------- */
+async function renderMedia(box) {
+  box.append(h('div', { class: 'tip' }, 'Every photo and video you uploaded. Files marked "Not used" can be deleted to free space.'));
+  const list = await api('/api/media');
+  if (!list.length) { box.append(h('div', { class: 'empty' }, 'Nothing uploaded yet.')); return; }
+  const grid = h('div', { class: 'mgrid' });
+  list.forEach((m) => {
+    const vid = isVideoUrl(m.name);
+    grid.append(h('div', { class: 'mcard' }, h('div', { class: 'mi', style: vid ? {} : { backgroundImage: `url("${m.url}")` } }, vid ? '\u{1F3AC}' : ''),
+      h('div', { class: 'mb' }, h('b', { title: m.name }, m.name), h('div', { style: { display: 'flex', gap: '6px', alignItems: 'center', marginTop: '4px' } }, h('span', { class: 'chip ' + (m.used ? 'ok' : 'no') }, m.used ? 'Used' : 'Not used'), h('span', { class: 'hint', style: { margin: 0 } }, fmtSize(m.size)), h('span', { class: 'sp' }),
+        m.used ? null : h('button', { class: 'ib x', title: 'Delete file', onclick: async () => { if (!confirm('Delete ' + m.name + ' for good?')) return; try { await api('/api/media/delete', { method: 'POST', body: JSON.stringify({ name: m.name }) }); rerender(); } catch (e) { toast(e.message, true); } } }, '\u{1F5D1}')))));
+  });
+  box.append(grid);
+}
+
+/* ---------------- pane ---------------- */
+function renderPane() {
+  const pane = $('#pane'); pane.innerHTML = '';
+  const [t, d] = key2help(section);
+  pane.append(h('h1', null, t), h('p', { class: 'lead' }, d));
+  if (section === '_media') { const b = h('div'); pane.append(b); renderMedia(b); return; }
+  if (section === 'reels') return pane.append(renderVideos('reels', true));
+  if (section === 'longs') return pane.append(renderVideos('longs', false));
+  const data = site[section];
+  if (section === 'work') pane.append(h('div', { class: 'field' }, h('label', null, labelFor('featured')), h('input', { type: 'number', min: 1, max: 30, value: site.work.featured, oninput: (e) => { site.work.featured = Number(e.target.value) || 8; touch(); } }), h('div', { class: 'hint' }, 'Applies to both short and long videos.')));
+  if (typeof data === 'string') pane.append(h('div', { class: 'field' }, h('input', { type: 'text', value: data, oninput: (e) => { site[section] = e.target.value; touch(); } })));
+  else if (section === 'work') { const o = clone(site.work); const bx = renderObject(site.work, ['work']); [...bx.children].forEach((c) => { if (!c.textContent.startsWith(labelFor('featured'))) pane.append(c); }); }
+  else pane.append(renderNode(data, [section], section));
+}
+function key2help(k) { return HELP[k] || [humanize(k), '']; }
+
+function renderNav() {
+  const side = $('#side'); side.innerHTML = '';
+  for (const [g, items] of NAV) {
+    side.append(h('h6', null, g));
+    for (const [k, l, ic] of items) {
+      const n = Array.isArray(site[k]) && (k === 'reels' || k === 'longs') ? site[k].length : '';
+      side.append(h('button', { class: 'nav' + (k === section ? ' on' : ''), onclick: () => { section = k; localStorage.setItem('adm-section', k); renderNav(); renderPane(); $('#main').scrollTop = 0; } }, h('span', null, ic), h('span', { class: 'l' }, l), n !== '' ? h('span', { class: 'n' }, n) : null));
+    }
+  }
+}
+
+/* ---------------- header buttons ---------------- */
+function modal(content) {
+  const v = h('div', { class: 'veil', onmousedown: (e) => { if (e.target === v && !v.dataset.lock) v.remove(); } }, h('div', { class: 'modal' }, content));
+  document.body.append(v); return v;
+}
+addEventListener('keydown', (e) => { if (e.key === 'Escape') { const v = $('.veil'); if (v && !v.dataset.lock) v.remove(); } });
+
+/* ---------------- keeping the final website up to date ---------------- */
+let autoTimer = null, pubPoll = null;
+const autoOn = () => $('#autoPub').checked;
+function setPub(kind, text) { const e = $('#pubstat'); e.className = 'pubstat ' + kind; e.textContent = text; }
+async function refreshPub() {
+  const i = await api('/api/info').catch(() => null); if (!i) return null;
+  $('#bSite').href = `http://localhost:${i.devPort}/`;
+  if (i.building) setPub('work', 'Updating website...');
+  else if (i.unpublished) setPub('old', 'Final website not updated yet');
+  else setPub('ok', 'Final website is up to date');
+  return i;
+}
+function onSaved() { refreshPub(); clearTimeout(autoTimer); if (autoOn()) autoTimer = setTimeout(runAuto, 20000); }
+async function runAuto() {
+  if (ver !== savedVer) { autoTimer = setTimeout(runAuto, 5000); return; }
+  setPub('work', 'Updating website...');
+  try { await api('/api/publish', { method: 'POST' }); } catch { return; }
+  clearInterval(pubPoll);
+  pubPoll = setInterval(async () => {
+    const j = await api('/api/publish/status').catch(() => null); if (!j || j.running) return;
+    clearInterval(pubPoll); await refreshPub();
+    if (j.ok === false) toast('The website update failed. Press Publish to see why.', true, 7000);
+  }, 2000);
+}
+$('#autoPub').checked = localStorage.getItem('adm-auto') !== '0';
+$('#autoPub').onchange = (e) => { localStorage.setItem('adm-auto', e.target.checked ? '1' : '0'); clearTimeout(autoTimer); if (e.target.checked) onSaved(); };
+
+$('#bSave').onclick = async () => { await save(); if (ver === savedVer) toast('Saved'); };
+async function publishHosted() {
+  if (ver === savedVer) { toast('Nothing new to publish. Everything is already live (or on its way).'); return; }
+  const v = modal([h('h2', null, 'Publish the website'), h('p', null, 'Your changes are sent to the live website now. It updates by itself in about 1 minute.'),
+    h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: () => v.remove() }, 'Cancel'), h('button', { class: 'btn lime', id: 'go' }, '\u{1F680} Publish now'))]);
+  $('#go', v).onclick = async () => {
+    $('#go', v).disabled = true;
+    await save(true);
+    if (ver === savedVer) { const box = $('.modal', v); box.innerHTML = ''; box.append(h('h2', null, 'Published ✓'), h('p', null, 'Your changes are saved. The live website shows them in about 1 minute. Refresh the website after that (Ctrl+F5).'), h('div', { class: 'acts' }, h('a', { class: 'btn', href: '/', target: '_blank' }, 'Open website'), h('button', { class: 'btn dark', onclick: () => v.remove() }, 'Close'))); }
+    else v.remove();
+  };
+}
+$('#bPub').onclick = async () => {
+  if (hosted) return publishHosted();
+  await save();
+  const info = await api('/api/info');
+  const v = modal([h('h2', null, 'Publish the website'), h('p', null, 'This builds the final website with all your latest changes and puts it in:'), h('p', null, h('b', null, info.delivery)),
+    h('p', { class: 'hint' }, 'It takes about 30 to 60 seconds. After that, upload that folder to your hosting (Netlify, Vercel...) to update the live site.'),
+    h('div', { class: 'acts' }, h('button', { class: 'btn', onclick: () => v.remove() }, 'Cancel'), h('button', { class: 'btn lime', id: 'go' }, '\u{1F680} Publish now'))]);
+  $('#go', v).onclick = async () => {
+    v.dataset.lock = '1'; const box = $('.modal', v); box.innerHTML = '';
+    const step = h('p', null, 'Starting...'), bar = h('div', { class: 'bar' }, h('i')), log = h('pre', { class: 'log' }), acts = h('div', { class: 'acts' });
+    box.append(h('h2', null, 'Publishing...'), step, bar, log, acts);
+    try { await api('/api/publish', { method: 'POST' }); } catch (e) { step.textContent = e.message; return; }
+    const poll = setInterval(async () => {
+      const j = await api('/api/publish/status').catch(() => null); if (!j) return;
+      step.textContent = j.step; log.textContent = j.log; log.scrollTop = log.scrollHeight;
+      if (!j.running) {
+        clearInterval(poll); bar.classList.add('done'); delete v.dataset.lock; refreshPub();
+        $('h2', box).textContent = j.ok ? 'Published ✓' : 'Something went wrong';
+        if (j.ok) { log.remove(); step.innerHTML = 'Your website is ready in <b>' + info.delivery + '</b>.<br>Upload that folder to your hosting to make it live.'; }
+        acts.append(j.ok ? h('button', { class: 'btn', onclick: () => api('/api/open-folder', { method: 'POST' }) }, 'Open folder') : null, h('button', { class: 'btn dark', onclick: () => v.remove() }, 'Close'));
+      }
+    }, 1200);
+  };
+};
+$('#bHist').onclick = async () => {
+  const list = await api('/api/backups');
+  const nice = (n, b) => { if (b && b.date) return new Date(b.date).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }); const m = n.match(/site-(\d{4})-(\d\d)-(\d\d)-(\d\d)-(\d\d)-(\d\d)/); return m ? new Date(`${m[1]}-${m[2]}-${m[3]}T${m[4]}:${m[5]}:${m[6]}Z`).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' }) : n; };
+  const v = modal([h('h2', null, 'History'), h('p', null, 'Saved versions of your website content. Restore one if you made a mistake. Your current version is kept too.'),
+    list.length ? list.map((b) => h('div', { class: 'srow', style: { padding: '6px 0', borderBottom: '1px solid #eee' } }, h('span', { style: { flex: 1 } }, nice(b.name, b), b.label ? h('span', { class: 'hint', style: { marginLeft: '8px' } }, b.label) : null), h('button', { class: 'btn sm', onclick: async () => { if (!confirm('Go back to this version?')) return; await save(); await api('/api/restore', { method: 'POST', body: JSON.stringify({ name: b.name }) }); try { localStorage.removeItem(DRAFT); } catch {} await load(); v.remove(); toast('Restored'); } }, 'Restore'))) : h('p', { class: 'hint' }, 'No older versions yet. They are saved automatically as you edit.'),
+    h('div', { class: 'acts' }, h('button', { class: 'btn dark', onclick: () => v.remove() }, 'Close'))]);
+};
+
+/* live preview */
+let prevOn = false;
+async function setPreview(on) {
+  if (hosted) return;
+  prevOn = on; $('#prev').classList.toggle('on', on); localStorage.setItem('adm-prev', on ? '1' : '0');
+  if (!on) return;
+  const info = await api('/api/info').catch(() => ({}));
+  const url = `http://localhost:${info.devPort || 3900}/`;
+  $('#pOpen').href = url;
+  const f = $('#frame');
+  if (info.devUp) { if (!f.src || f.src === 'about:blank') f.src = url; f.style.display = ''; $('.none') && $('.none').remove(); }
+  else { f.style.display = 'none'; if (!$('.none')) $('#prev').append(h('div', { class: 'none' }, 'The preview is starting... wait a few seconds, then press Reload.')); }
+}
+$('#bPrev').onclick = () => setPreview(!prevOn);
+$('#pReload').onclick = async () => { const info = await api('/api/info').catch(() => ({})); const f = $('#frame'); if (info.devUp) { f.style.display = ''; $('.none') && $('.none').remove(); f.src = `http://localhost:${info.devPort}/?r=` + Date.now(); } else toast('Preview is not running yet', true); };
+
+/* ---------------- login lock + security ---------------- */
+async function showLogin(msg) {
+  if ($('#lock')) return;
+  const st = await fetch('/api/auth-status').then((r) => r.json()).catch(() => ({}));
+  const pw = h('input', { type: 'password', placeholder: 'Password', autocomplete: 'current-password' });
+  const code = st.totp ? h('input', { type: 'text', inputMode: 'numeric', maxLength: 7, placeholder: '6-digit code from your app', autocomplete: 'one-time-code' }) : null;
+  const err = h('div', { class: 'lock-err' }, st.lockedMin ? `Locked for ${st.lockedMin} more minute(s).` : (msg || ''));
+  const btn = h('button', { class: 'btn dark', style: { width: '100%', justifyContent: 'center' } }, 'Unlock');
+  const go = async () => {
+    err.textContent = ''; btn.disabled = true;
+    try {
+      await api('/api/login', { method: 'POST', body: JSON.stringify({ password: pw.value, code: code ? code.value : '' }) });
+      $('#lock').remove();
+      if (!site) await boot(); else { toast('Logged in'); if (ver !== savedVer) save(); }
+    } catch (e) { err.textContent = e.message; pw.value = ''; if (code) code.value = ''; pw.focus(); }
+    btn.disabled = false;
+  };
+  btn.onclick = go;
+  for (const i of [pw, code]) i && i.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+  document.body.append(h('div', { class: 'lock', id: 'lock' }, h('div', { class: 'lock-card' },
+    h('div', { class: 'brand' }, h('i', null, '\u{1F512}'), 'Website Admin'), h('p', null, 'This panel is locked. Enter your password to continue.'),
+    pw, code, err, btn)));
+  pw.focus();
+}
+function loadQR(cb) {
+  if (window.QRCode) return cb();
+  const s = document.createElement('script'); s.src = 'https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js'; s.onload = cb; s.onerror = () => {}; document.head.append(s);
+}
+async function openSecurity() {
+  const st = await api('/api/auth-status');
+  const msg = h('div', { class: 'lock-err' });
+  const inp = (ph, ac) => h('input', { type: 'password', placeholder: ph, autocomplete: ac || 'off' });
+  const code = (ph) => h('input', { type: 'text', inputMode: 'numeric', maxLength: 7, placeholder: ph || '6-digit code from your app' });
+  // change password
+  const cur = inp('Current password', 'current-password'), n1 = inp('New password (at least 10 characters)', 'new-password'), n2 = inp('Type the new password again', 'new-password'), c0 = st.totp ? code() : null;
+  const chg = h('button', { class: 'btn dark', onclick: async () => {
+    msg.textContent = '';
+    if (n1.value !== n2.value) { msg.textContent = 'The two new passwords are different.'; return; }
+    try { await api('/api/change-password', { method: 'POST', body: JSON.stringify({ current: cur.value, next: n1.value, code: c0 ? c0.value : '' }) }); v.remove(); toast('Password changed. Other logins were logged out.'); }
+    catch (e) { msg.textContent = e.message; }
+  } }, 'Change password');
+  const passSec = h('div', { class: 'sec' }, h('h3', null, 'Change password'), h('p', { class: 'hint', style: { margin: '0 0 10px' } }, 'You need your current password. Everyone else who was logged in is logged out.'),
+    h('div', { class: 'field' }, cur), h('div', { class: 'field' }, n1), h('div', { class: 'field' }, n2), c0 ? h('div', { class: 'field' }, c0) : null, chg);
+  // 2-step verification
+  const tfa = h('div', { class: 'sec' }, h('h3', null, '2-step verification ' + (st.totp ? '(ON)' : '(OFF)')));
+  if (!st.totp) {
+    tfa.append(h('p', { class: 'hint', style: { margin: '0 0 10px' } }, 'Extra lock: after the password, a 6-digit code from an app on your phone (Google Authenticator, Microsoft Authenticator or Authy) is needed. Even someone who knows the password cannot get in.'));
+    const pw = inp('Your password', 'current-password');
+    const area = h('div');
+    tfa.append(h('div', { class: 'field' }, pw), h('button', { class: 'btn', onclick: async () => {
+      msg.textContent = '';
+      try {
+        const r = await api('/api/2fa/setup', { method: 'POST', body: JSON.stringify({ password: pw.value }) });
+        const qr = h('div', { class: 'qr' }); const c = code('Code shown in the app');
+        area.innerHTML = ''; area.append(h('p', { class: 'hint' }, '1. Open the authenticator app, add an account, scan this picture (or type the key below).'), qr, h('div', { class: 'keybox' }, r.secret),
+          h('p', { class: 'hint' }, '2. Type the 6-digit code the app shows now:'), h('div', { class: 'field' }, c),
+          h('button', { class: 'btn dark', onclick: async () => { try { await api('/api/2fa/enable', { method: 'POST', body: JSON.stringify({ code: c.value, token: r.token }) }); v.remove(); toast('2-step verification is ON'); } catch (e) { msg.textContent = e.message; } } }, 'Turn on'));
+        loadQR(() => { try { new QRCode(qr, { text: r.uri, width: 176, height: 176 }); } catch {} });
+      } catch (e) { msg.textContent = e.message; }
+    } }, 'Set up 2-step verification'), area);
+  } else {
+    const pw = inp('Your password', 'current-password'), c = code();
+    tfa.append(h('p', { class: 'hint', style: { margin: '0 0 10px' } }, 'To turn it off, enter your password and a current code.'), h('div', { class: 'field' }, pw), h('div', { class: 'field' }, c),
+      h('button', { class: 'btn red', onclick: async () => { try { await api('/api/2fa/disable', { method: 'POST', body: JSON.stringify({ password: pw.value, code: c.value }) }); v.remove(); toast('2-step verification is OFF'); } catch (e) { msg.textContent = e.message; } } }, 'Turn off'));
+  }
+  const v = modal([h('h2', null, '\u{1F512} Security'), h('p', null, 'Only you can open this panel. It also only works on this PC.'), msg, passSec, tfa,
+    h('p', { class: 'hint' }, hosted ? 'Forgot the password? Ask for the "password reset" steps in the hosting guide (Reset-Admin-Password.bat on your PC makes a new one).' : 'Forgot the password? On this PC double-click Reset-Admin-Password.bat to set a new one.'),
+    h('div', { class: 'acts' }, h('button', { class: 'btn red', onclick: async () => { await save(); await api('/api/logout', { method: 'POST' }).catch(() => {}); location.reload(); } }, 'Log out'), h('button', { class: 'btn dark', onclick: () => v.remove() }, 'Close'))]);
+}
+$('#bSec').onclick = () => openSecurity().catch((e) => toast(e.message, true));
+
+/* ---------------- notice when the admin stops, reconnect by itself ---------------- */
+let down = false;
+const downBanner = h('div', { class: 'down' }, '⚠ The admin is not running right now. Double-click Open-Admin.bat on your PC. This page reconnects by itself and nothing is lost.');
+setInterval(async () => {
+  try {
+    const j = await fetch('/api/auth-status', { cache: 'no-store' }).then((r) => r.json());
+    if (down) {
+      down = false; downBanner.remove(); toast('Reconnected');
+      if (!j.authed) showLogin('Please log in again.'); else if (ver !== savedVer) save();
+    }
+  } catch { if (!down) { down = true; document.body.prepend(downBanner); } }
+}, 4000);
+
+/* ---------------- start ---------------- */
+async function load() {
+  site = await api('/api/site'); ver = savedVer = 0; setStatus('All changes saved');
+  if (!(section in site) && !['_media'].includes(section)) section = 'reels';
+  renderNav(); renderPane();
+}
+function applyMode() {
+  document.body.classList.toggle('hosted', hosted);
+  if (hosted) { $('#bSite').href = '/'; $('#bSite').textContent = '\u{1F310} Open website'; $('#bPub').textContent = '\u{1F680} Publish'; }
+}
+async function boot() {
+  const s = localStorage.getItem('adm-section'); if (s) section = s;
+  const hs = location.hash.slice(1); if (['reels', 'longs'].includes(hs)) section = hs;
+  try { await load(); } catch (e) { setStatus('Cannot load: ' + e.message, 'err'); }
+  if (hosted) {
+    setPub('ok', 'Live site = last published version');
+    // a draft from last time that was never published
+    try {
+      const d = localStorage.getItem(DRAFT);
+      if (d && d !== JSON.stringify(site) && confirm('You have changes from last time that were never published. Bring them back?')) { site = JSON.parse(d); ver = 1; savedVer = 0; setStatus('Changes not published yet', 'dirty'); setPub('old', 'Not published yet'); renderNav(); renderPane(); }
+      else localStorage.removeItem(DRAFT);
+    } catch {}
+    return;
+  }
+  refreshPub().then((i) => { if (i && i.unpublished && !i.building && autoOn()) autoTimer = setTimeout(runAuto, 8000); });
+  if (localStorage.getItem('adm-prev') === '1' || (localStorage.getItem('adm-prev') == null && innerWidth > 1500)) setPreview(true);
+}
+(async () => {
+  const s = await fetch('/api/auth-status').then((r) => r.json()).catch(() => null);
+  if (!s) { setStatus('Cannot reach the admin server', 'err'); return; }
+  hosted = !!s.hosted; applyMode();
+  if (s.authed) boot(); else { setStatus('Locked'); showLogin(); }
+})();
+</script>
+</body>
+</html>
