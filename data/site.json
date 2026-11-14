@@ -20,44 +20,68 @@
     },
     "list": [
       {
-        "name": "Maya",
-        "role": "900k subs",
+        "name": "Daniel Dipetta",
+        "role": "20k subscribers",
         "emoji": "❤️",
         "img": "/emoji/heart.png",
         "tone": 0,
-        "src": ""
+        "src": "/uploads/client-1.webp"
       },
       {
-        "name": "Daniel",
-        "role": "Podcast host",
-        "emoji": "🔥",
-        "img": "/emoji/fire.png",
-        "tone": 10,
-        "src": ""
-      },
-      {
-        "name": "Sana",
-        "role": "Fashion creator",
-        "emoji": "🤩",
-        "img": "/emoji/star-eyes.png",
-        "tone": 7,
-        "src": ""
-      },
-      {
-        "name": "Lucia",
-        "role": "Lifestyle creator",
+        "name": "Erika",
+        "role": "UGC creator",
         "emoji": "👏",
         "img": "/emoji/clap.png",
         "tone": 4,
-        "src": ""
+        "src": "/uploads/client-2.webp"
       },
       {
-        "name": "Arjun",
-        "role": "Travel vlogger",
-        "emoji": "😍",
-        "img": "/emoji/memoji.webp",
+        "name": "Om Pandey",
+        "role": "Video editor",
+        "emoji": "👋",
+        "img": "/emoji/hi.webp",
+        "tone": 8,
+        "src": "/uploads/om.webp"
+      },
+      {
+        "name": "Mahinergy",
+        "role": "500K subscribers",
+        "emoji": "🔥",
+        "img": "/emoji/fire.png",
+        "tone": 10,
+        "src": "/uploads/client-3.webp"
+      },
+      {
+        "name": "Vaibhav Kadnar",
+        "role": "7M subscribers",
+        "emoji": "🤩",
+        "img": "/emoji/star-eyes.png",
+        "tone": 7,
+        "src": "/uploads/client-4.webp"
+      },
+      {
+        "name": "Dr. Anveshika Singhal",
+        "role": "Founder",
+        "emoji": "❤️",
+        "img": "/emoji/heart.png",
         "tone": 3,
-        "src": ""
+        "src": "/uploads/client-5.webp"
+      },
+      {
+        "name": "Harshak Sinha",
+        "role": "1M followers",
+        "emoji": "👏",
+        "img": "/emoji/clap.png",
+        "tone": 6,
+        "src": "/uploads/client-6.webp"
+      },
+      {
+        "name": "Altus",
+        "role": "98.2K subscribers",
+        "emoji": "🔥",
+        "img": "/emoji/fire.png",
+        "tone": 1,
+        "src": "/uploads/client-7.webp"
       }
     ]
   },
@@ -337,32 +361,72 @@
     "cardSub": "Drag any note around. It stays where you drop it.",
     "notes": [
       {
-        "quote": "Good work",
-        "name": "Happy client",
-        "role": "Intro reel",
+        "quote": "Too good",
+        "name": "",
+        "role": "",
         "color": "#e2483d",
-        "tone": 4,
+        "tone": 0,
         "src": "",
         "img": "/uploads/feedback-1.webp"
       },
       {
-        "quote": "You are killing bro",
-        "name": "Ram Bhai",
-        "role": "Digitea",
+        "quote": "So so so good bro thank you! No more comments",
+        "name": "",
+        "role": "",
         "color": "#3f7be0",
-        "tone": 3,
+        "tone": 1,
         "src": "",
         "img": "/uploads/feedback-2.webp"
       },
       {
-        "quote": "Amazing edit",
-        "name": "Ram Bhai",
-        "role": "Digitea",
+        "quote": "Thanks brother, amazing work as always",
+        "name": "",
+        "role": "",
         "color": "#f2a91f",
-        "tone": 10,
+        "tone": 2,
         "src": "",
         "img": "/uploads/feedback-3.webp"
+      },
+      {
+        "quote": "Pacing and storyline is on point",
+        "name": "",
+        "role": "",
+        "color": "#2fa866",
+        "tone": 3,
+        "src": "",
+        "img": "/uploads/feedback-4.webp"
+      },
+      {
+        "quote": "This looks pretty cool! Love the music and the animation effects",
+        "name": "",
+        "role": "",
+        "color": "#8a5cf0",
+        "tone": 4,
+        "src": "",
+        "img": "/uploads/feedback-5.webp"
+      },
+      {
+        "quote": "Loved the short",
+        "name": "",
+        "role": "",
+        "color": "#f0642b",
+        "tone": 5,
+        "src": "",
+        "img": "/uploads/feedback-6.webp"
       }
+    ],
+    "brandsTitle": "Brands and creators I have worked with",
+    "brands": [
+      "Altus.ai",
+      "Clever Offers",
+      "Daniel Dipetta",
+      "Sunrise Capital Dubai",
+      "Buildcaps",
+      "Digitea.in",
+      "9AV Production",
+      "Ritik Meghwani",
+      "vaidaan.official",
+      "Mahinergy"
     ]
   },
   "pricing": {

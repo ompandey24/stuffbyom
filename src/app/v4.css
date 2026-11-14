@@ -294,3 +294,15 @@ html .bkm-logo img.brand-logo, html[data-theme='dark'] .bkm-logo img.brand-logo 
 .legal p { margin: 0 0 12px; }
 .legal ul { margin: 0 0 12px; padding-left: 22px; }
 .legal-links { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 44px; padding-top: 26px; border-top: 1px solid var(--line); }
+
+/* 8 faces in the hero row: tiles shrink a little on phones so they all fit */
+.cline { gap: clamp(4px, 1.2vw, 8px); }
+.ctile { width: clamp(32px, 9.6vw, 54px); height: clamp(32px, 9.6vw, 54px); border-radius: clamp(11px, 3vw, 17px); }
+.emo { width: clamp(19px, 5.2vw, 26px); height: clamp(19px, 5.2vw, 26px); top: -9px; right: -7px; }
+.emo img { width: 70%; height: 70%; }
+
+/* names of brands and creators under the testimonials */
+.brands { margin: 34px 0 0; text-align: center; }
+.brands p { margin: 0 0 14px; font-size: 0.9rem; font-weight: 600; color: var(--muted); }
+.brand-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.brand-row span { padding: 9px 16px; border: 1px solid var(--line); border-radius: 999px; background: #fff; font-size: 0.92rem; font-weight: 500; }

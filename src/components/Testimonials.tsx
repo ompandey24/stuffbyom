@@ -89,6 +89,7 @@ function Note({ index, note, slot, w, h, turn, homing, shown, coarse, z, area, r
           ) : (
             <blockquote>&ldquo;{note.quote}&rdquo;</blockquote>
           )}
+          {(note.name || note.role || note.src) && (
           <div className="wwho">
             <span className="wav">
               <Photo tone={note.tone} src={note.src} className="fill" />
@@ -98,6 +99,7 @@ function Note({ index, note, slot, w, h, turn, homing, shown, coarse, z, area, r
               <span>{note.role}</span>
             </span>
           </div>
+          )}
         </div>
         <Pin color={note.color} />
       </motion.div>
@@ -210,6 +212,14 @@ export default function Testimonials() {
             </button>
           </div>
         </div>
+        {pinboard.brands && pinboard.brands.length > 0 && (
+          <div className="brands">
+            <p>{pinboard.brandsTitle}</p>
+            <div className="brand-row">
+              {pinboard.brands.map((b) => <span key={b}>{b}</span>)}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );
