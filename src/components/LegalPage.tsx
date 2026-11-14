@@ -27,7 +27,9 @@ function Body({ text }: { text: string }) {
 
 /* Privacy Policy and Terms & Conditions. The words come from the admin ("Privacy & Terms"). */
 export default function LegalPage({ doc }: { doc: 'privacy' | 'terms' }) {
-  const d = legal[doc] as Doc;
+  const raw = legal[doc] as Doc;
+  const fill = (t: string) => t.split('{name}').join(brand.name);
+  const d: Doc = { ...raw, intro: fill(raw.intro), sections: raw.sections.map((s) => ({ heading: fill(s.heading), text: fill(s.text) })) };
   const other = doc === 'privacy' ? { label: legal.terms.title, href: '/terms/' } : { label: legal.privacy.title, href: '/privacy/' };
   return (
     <>

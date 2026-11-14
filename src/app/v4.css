@@ -47,7 +47,7 @@ body, .hero, .studio-sec { background: #fff; }
 .wnote { position: absolute; inset: 0; cursor: grab; touch-action: pan-y; user-select: none; -webkit-touch-callout: none; }
 .wpaper { position: absolute; inset: 0; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; overflow: hidden; padding: 34.58px 18px 18px; border-radius: 16px; background-color: #fff; background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.16) 34%, rgba(255, 255, 255, 0) 62%), radial-gradient(120% 70% at 0% 0%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 55%), linear-gradient(0deg, rgba(0, 0, 0, 0.035) 0%, rgba(0, 0, 0, 0) 40%); color: rgb(29, 27, 22); }
 .wpaper blockquote { flex: 1 1 auto; min-height: 0; margin: 0; overflow: hidden; font-family: 'Segoe Print', 'Bradley Hand', 'Chalkboard SE', 'Marker Felt', 'Comic Sans MS', cursive; font-size: 24px; line-height: 1.2em; color: rgb(29, 27, 22); }
-.wimg { flex: 1; min-height: 0; width: 100%; border-radius: 8px; object-fit: cover; }
+.wimg { flex: 1; min-height: 0; width: 100%; border-radius: 8px; object-fit: contain; }
 .wwho { display: flex; flex: 0 0 auto; align-items: center; gap: 8px; }
 .wav { position: relative; flex: 0 0 auto; width: 28px; height: 28px; overflow: hidden; border-radius: 50%; box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7); }
 .wname { display: flex; flex-direction: column; min-width: 0; }

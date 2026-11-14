@@ -13,7 +13,7 @@
     "whatsapp": ""
   },
   "clients": {
-    "count": "20+ clients",
+    "count": "35+ clients",
     "label": "trust our edits",
     "center": {
       "src": ""
@@ -202,7 +202,7 @@
     ],
     "chips": [
       "50M+ Views",
-      "20+ Clients"
+      "35+ Clients"
     ],
     "ring": "Open for new projects • Open for new projects • "
   },
@@ -337,58 +337,31 @@
     "cardSub": "Drag any note around. It stays where you drop it.",
     "notes": [
       {
-        "quote": "Clear plan, clear price and zero surprises at the end. The smoothest project we ran all year.",
-        "name": "Ana M.",
-        "role": "Café owner",
+        "quote": "Good work",
+        "name": "Happy client",
+        "role": "Intro reel",
         "color": "#e2483d",
         "tone": 4,
         "src": "",
-        "img": ""
+        "img": "/uploads/feedback-1.webp"
       },
       {
-        "quote": "Fast, calm and weirdly fun to work with. Every call ended with a next step. Already booked again.",
-        "name": "Ravi P.",
-        "role": "Marketing lead",
+        "quote": "You are killing bro",
+        "name": "Ram Bhai",
+        "role": "Digitea",
         "color": "#3f7be0",
         "tone": 3,
         "src": "",
-        "img": ""
+        "img": "/uploads/feedback-2.webp"
       },
       {
-        "quote": "Our launch video finally looks the way the product feels. The whole team keeps sharing it.",
-        "name": "Danish",
-        "role": "Founder",
+        "quote": "Amazing edit",
+        "name": "Ram Bhai",
+        "role": "Digitea",
         "color": "#f2a91f",
         "tone": 10,
         "src": "",
-        "img": ""
-      },
-      {
-        "quote": "Fast turnaround, zero hand-holding. The edits just land, and the captions sound exactly like me.",
-        "name": "Mara L.",
-        "role": "Fitness coach",
-        "color": "#2fa866",
-        "tone": 6,
-        "src": "",
-        "img": ""
-      },
-      {
-        "quote": "Sent a messy folder of clips, got back an actual story. My audience noticed straight away.",
-        "name": "Alex",
-        "role": "Travel creator",
-        "color": "#8a5cf0",
-        "tone": 8,
-        "src": "",
-        "img": ""
-      },
-      {
-        "quote": "Worth it twice over. Our product pages finally feel premium, and customers keep saying so.",
-        "name": "Omar F.",
-        "role": "Shop owner",
-        "color": "#f0642b",
-        "tone": 1,
-        "src": "",
-        "img": ""
+        "img": "/uploads/feedback-3.webp"
       }
     ]
   },
@@ -719,15 +692,15 @@
       "icon": "email"
     },
     {
-      "name": "Behance",
+      "name": "WhatsApp",
       "href": "",
-      "icon": "behance"
+      "icon": "whatsapp"
     }
   ],
   "stats": [
     "50M+ Views Generated",
     "200+ Videos Delivered",
-    "20+ Happy Clients",
+    "35+ Happy Clients",
     "48h Average Turnaround",
     "85% Average Retention"
   ],
@@ -864,7 +837,7 @@
     "privacy": {
       "title": "Privacy Policy",
       "updated": "15 November 2026",
-      "intro": "This Privacy Policy explains what information STUFFBYOM (\"I\", \"me\", \"my\") collects when you visit this website or get in touch with me, how I use it, and the choices you have. STUFFBYOM is a video editing service run by Om. I keep things simple: I only collect what I need to talk to you and do the work.",
+      "intro": "This Privacy Policy explains what information {name} (\"I\", \"me\", \"my\") collects when you visit this website or get in touch with me, how I use it, and the choices you have. {name} is a video editing service run by Om. I keep things simple: I only collect what I need to talk to you and do the work.",
       "sections": [
         {
           "heading": "Information I collect",
@@ -923,7 +896,7 @@
     "terms": {
       "title": "Terms & Conditions",
       "updated": "15 November 2026",
-      "intro": "These Terms & Conditions apply when you use this website or hire STUFFBYOM (\"I\", \"me\", \"my\") for video editing and related work. By using the website or working with me, you agree to these terms. If you do not agree, please do not use the website or the services.",
+      "intro": "These Terms & Conditions apply when you use this website or hire {name} (\"I\", \"me\", \"my\") for video editing and related work. By using the website or working with me, you agree to these terms. If you do not agree, please do not use the website or the services.",
       "sections": [
         {
           "heading": "About my services",
@@ -975,7 +948,7 @@
         },
         {
           "heading": "Using this website",
-          "text": "You may use this website for lawful purposes only. The design, text, videos, graphics and logo on this website belong to STUFFBYOM or are used with permission. Please do not copy, sell or reuse them without my written permission. Third-party links are provided for convenience and I am not responsible for what is on other websites."
+          "text": "You may use this website for lawful purposes only. The design, text, videos, graphics and logo on this website belong to {name} or are used with permission. Please do not copy, sell or reuse them without my written permission. Third-party links are provided for convenience and I am not responsible for what is on other websites."
         },
         {
           "heading": "Changes to these terms",
