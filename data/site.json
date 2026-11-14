@@ -13,7 +13,7 @@
     "whatsapp": ""
   },
   "clients": {
-    "count": "120+ clients",
+    "count": "20+ clients",
     "label": "trust our edits",
     "center": {
       "src": ""
@@ -202,7 +202,7 @@
     ],
     "chips": [
       "50M+ Views",
-      "100+ Clients"
+      "20+ Clients"
     ],
     "ring": "Open for new projects • Open for new projects • "
   },
@@ -709,15 +709,25 @@
       "icon": "youtube"
     },
     {
+      "name": "TikTok",
+      "href": "",
+      "icon": "tiktok"
+    },
+    {
       "name": "Email",
       "href": "",
       "icon": "email"
+    },
+    {
+      "name": "Behance",
+      "href": "",
+      "icon": "behance"
     }
   ],
   "stats": [
     "50M+ Views Generated",
-    "500+ Videos Delivered",
-    "100+ Happy Clients",
+    "200+ Videos Delivered",
+    "20+ Happy Clients",
     "48h Average Turnaround",
     "85% Average Retention"
   ],
@@ -727,7 +737,7 @@
     "photo": {
       "src": "",
       "tone": 0,
-      "hi": "Hi, I'm Om 👋",
+      "hi": "Hey, I'm Om 👋",
       "text": "2+ years crafting edits for creators & brands."
     },
     "items": [
