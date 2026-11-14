@@ -141,11 +141,11 @@ export function Magnetic({ children, strength = 0.3, className = '' }: { childre
 }
 
 /* icons */
-export function Logo({ size = 24 }: { size?: number }) {
+export function Logo({ size = 24, custom = false }: { size?: number; custom?: boolean }) {
   // your own logo (set in the admin under "Name, email & links") replaces the star icon
-  if (brand.logo) {
+  if (custom && brand.logo) {
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={brand.logo} alt="" aria-hidden draggable={false} style={{ height: size * 1.3, width: 'auto', maxWidth: size * 4, objectFit: 'contain', display: 'block' }} />;
+    return <img src={brand.logo} alt="" aria-hidden draggable={false} className="brand-logo" style={{ height: size * 1.5, width: 'auto', maxWidth: size * 5, objectFit: 'contain', display: 'block' }} />;
   }
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>

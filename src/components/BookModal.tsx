@@ -45,7 +45,7 @@ export default function BookModal() {
             data-cursor=""
           >
             <div className="bkm-head">
-              <span className="bkm-logo"><Logo size={16} /></span>
+              <span className="bkm-logo"><Logo size={16} custom /></span>
               <div className="bkm-t">
                 <b>{ui.book.popupTitle}</b>
                 <span>{ui.book.popupSub.replace('{name}', brand.name)}</span>

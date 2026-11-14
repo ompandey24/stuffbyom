@@ -21,7 +21,7 @@ export default function Nav({ home = '' }: { home?: string }) {
       transition={{ duration: 1, ease, delay: 0.2 }}
     >
       <a href={`${home}#top`} className="logo" onClick={() => setOpen(false)}>
-        <Logo size={22} />
+        <Logo size={22} custom />
         {brand.name}
       </a>
       <div className="nav-r">

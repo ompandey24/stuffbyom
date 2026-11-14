@@ -268,3 +268,7 @@ html, html *, html *::before, html *::after {
 /* admin shortcut on the Explore more page (development only, never in the published site) */
 .adm-edit { position: fixed; left: 18px; bottom: 18px; z-index: 90; padding: 11px 18px; border-radius: 999px; background: #111; color: #c9f23a; font-size: 14px; font-weight: 600; box-shadow: 0 14px 34px rgba(0, 0, 0, 0.3); transition: transform 0.2s; }
 .adm-edit:hover { transform: translateY(-2px); }
+
+/* your own logo is a black picture: it turns white in dark mode, and stays white on the dark header of the Book a call popup */
+html[data-theme='dark'] img.brand-logo { filter: none; }
+html .bkm-logo img.brand-logo, html[data-theme='dark'] .bkm-logo img.brand-logo { filter: invert(1); }
