@@ -36,12 +36,12 @@
         "src": "/uploads/client-2.webp"
       },
       {
-        "name": "Om Pandey",
-        "role": "Video editor",
-        "emoji": "👋",
-        "img": "/emoji/hi.webp",
-        "tone": 8,
-        "src": "/uploads/om.webp"
+        "name": "Altus",
+        "role": "98.2K subscribers",
+        "emoji": "🔥",
+        "img": "/emoji/fire.png",
+        "tone": 1,
+        "src": "/uploads/client-7.webp"
       },
       {
         "name": "Mahinergy",
@@ -74,14 +74,6 @@
         "img": "/emoji/clap.png",
         "tone": 6,
         "src": "/uploads/client-6.webp"
-      },
-      {
-        "name": "Altus",
-        "role": "98.2K subscribers",
-        "emoji": "🔥",
-        "img": "/emoji/fire.png",
-        "tone": 1,
-        "src": "/uploads/client-7.webp"
       }
     ]
   },
@@ -415,19 +407,8 @@
         "img": "/uploads/feedback-6.webp"
       }
     ],
-    "brandsTitle": "Brands and creators I have worked with",
-    "brands": [
-      "Altus.ai",
-      "Clever Offers",
-      "Daniel Dipetta",
-      "Sunrise Capital Dubai",
-      "Buildcaps",
-      "Digitea.in",
-      "9AV Production",
-      "Ritik Meghwani",
-      "vaidaan.official",
-      "Mahinergy"
-    ]
+    "brandsTitle": "",
+    "brands": []
   },
   "pricing": {
     "badge": "Pricing",
@@ -728,37 +709,44 @@
     {
       "name": "Instagram",
       "href": "https://www.instagram.com/stuffbyom/",
-      "icon": "instagram"
+      "icon": "instagram",
+      "handle": "@stuffbyom"
     },
     {
       "name": "LinkedIn",
       "href": "https://www.linkedin.com/in/om-pandey-738479318/",
-      "icon": "linkedin"
+      "icon": "linkedin",
+      "handle": "Om Pandey"
     },
     {
       "name": "X",
       "href": "https://x.com/Stuffbyom",
-      "icon": "x"
+      "icon": "x",
+      "handle": "@Stuffbyom"
     },
     {
       "name": "YouTube",
       "href": "",
-      "icon": "youtube"
+      "icon": "youtube",
+      "handle": ""
     },
     {
       "name": "TikTok",
       "href": "",
-      "icon": "tiktok"
+      "icon": "tiktok",
+      "handle": ""
     },
     {
       "name": "Email",
       "href": "",
-      "icon": "email"
+      "icon": "email",
+      "handle": ""
     },
     {
       "name": "WhatsApp",
       "href": "",
-      "icon": "whatsapp"
+      "icon": "whatsapp",
+      "handle": "Chat on WhatsApp"
     }
   ],
   "stats": [
@@ -772,7 +760,7 @@
     "badge": "Our editing process",
     "title": "Simple steps, *premium* _results_",
     "photo": {
-      "src": "",
+      "src": "/uploads/my-photo.webp",
       "tone": 0,
       "hi": "Hey, I'm Om 👋",
       "text": "2+ years crafting edits for creators & brands."

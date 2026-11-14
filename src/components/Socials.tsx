@@ -27,9 +27,11 @@ function Icon({ s, mx }: { s: (typeof socials)[number]; mx: MotionValue<number> 
   });
   // the WhatsApp icon uses the WhatsApp link from "Name, email & links"
   const link = s.icon === 'whatsapp' ? brand.whatsapp : s.href;
+  const handle = s.icon === 'email' ? brand.email : s.handle;
   const scale = useSpring(useTransform(dist, [-90, 0, 90], [1, 1.55, 1]), { mass: 0.1, stiffness: 220, damping: 14 });
   const lift = useSpring(useTransform(dist, [-90, 0, 90], [0, -10, 0]), { mass: 0.1, stiffness: 220, damping: 14 });
   return (
+    <span className="dkw">
     <motion.a
       ref={ref}
       className="dk"
@@ -44,6 +46,8 @@ function Icon({ s, mx }: { s: (typeof socials)[number]; mx: MotionValue<number> 
     >
       <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden>{logos[s.icon]}</svg>
     </motion.a>
+    {handle ? <span className="dk-tip"><small>{s.name}</small>{handle}</span> : null}
+    </span>
   );
 }
 
