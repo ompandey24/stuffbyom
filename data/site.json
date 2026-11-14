@@ -3,8 +3,8 @@
   "brand": {
     "name": "Yourname",
     "tag": "Video Studio",
-    "logo": "/uploads/logo.png",
-    "favicon": "/uploads/favicon.png",
+    "logo": "",
+    "favicon": "",
     "email": "hello@yourdomain.com",
     "phone": "+00 00000 00000",
     "instagram": "https://instagram.com/",
@@ -729,7 +729,7 @@
     "badge": "Our editing process",
     "title": "Simple steps, *premium* _results_",
     "photo": {
-      "src": "/uploads/my-photo.webp",
+      "src": "",
       "tone": 0,
       "hi": "Hi, I'm your editor 👋",
       "text": "5+ years crafting edits for creators & brands."
