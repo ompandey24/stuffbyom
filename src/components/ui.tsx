@@ -3,6 +3,7 @@
 import { motion, useMotionValue, useSpring } from 'framer-motion';
 import { useRef } from 'react';
 import type { ReactNode, CSSProperties } from 'react';
+import { brand } from '@/content';
 
 export const ease = [0.22, 1, 0.36, 1] as const;
 /* the hero waits this long for the loader to finish on the first visit */
@@ -141,6 +142,11 @@ export function Magnetic({ children, strength = 0.3, className = '' }: { childre
 
 /* icons */
 export function Logo({ size = 24 }: { size?: number }) {
+  // your own logo (set in the admin under "Name, email & links") replaces the star icon
+  if (brand.logo) {
+    // eslint-disable-next-line @next/next/no-img-element
+    return <img src={brand.logo} alt="" aria-hidden draggable={false} style={{ height: size * 1.3, width: 'auto', maxWidth: size * 4, objectFit: 'contain', display: 'block' }} />;
+  }
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden>
       <path d="M2.5 3.2c4.5-.5 6.6 1.7 9.5 4.8 2.9-3.1 5-5.3 9.5-4.8.5 4.5-1.7 6.6-4.8 9.5 3.1 2.9 5.3 5 4.8 9.5-4.5.5-6.6-1.7-9.5-4.8-2.9 3.1-5 5.3-9.5 4.8-.5-4.5 1.7-6.6 4.8-9.5C4.2 9.8 2 7.7 2.5 3.2z" />

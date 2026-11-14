@@ -292,13 +292,14 @@ const HIDE = new Set(['tone', 'emoji']);
 // text that exists in the data file but is not shown anywhere on the site any more
 const HIDE_PATHS = new Set(['hero.text', 'hero.ring', 'hero.badge', 'contact.bookTitle', 'contact.bookText', 'pinboard.hint', 'pinboard.cardTitle', 'pinboard.cardSub', 'cta.button']);
 const FIXED = new Set(['hero.phones', 'hero.chips', 'scales.cards', 'scales.chips']);
-const MEDIA = new Set(['src', 'thumb', 'img']);
+const MEDIA = new Set(['src', 'thumb', 'img', 'logo', 'favicon']);
 const ICONS = {
   'services.items.icon': ['phone', 'video', 'mic', 'ad', 'trend', 'spark', 'user', 'bolt', 'scissors', 'image'],
   'steps.items.icon': ['call', 'file', 'clap', 'rocket'],
   'socials.icon': ['instagram', 'linkedin', 'x', 'youtube', 'tiktok', 'email', 'behance'],
 };
 const LABEL = {
+  logo: 'Your logo (replaces the star icon next to your name)', favicon: 'Small tab icon (square picture shown in the browser tab)',
   title: 'Heading', sub: 'Small text under heading', text: 'Text', badge: 'Small badge', name: 'Name', role: 'Role', src: 'Image / photo', thumb: 'Cover image', img: 'Image',
   embed: 'Video link', href: 'Link', icon: 'Icon', hi: 'Greeting', quote: 'Review text', color: 'Pin colour', q: 'Question', a: 'Answer', cta: 'Button text', tag: 'Small tag', price: 'Price',
   views: 'Views', likes: 'Likes', primary: 'Main button', secondary: 'Second button', slots: 'Slots left this month', ring: 'Rotating ring text', phones: 'Phone pictures (3)', chips: 'Floating chips',

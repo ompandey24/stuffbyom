@@ -17,6 +17,7 @@ const sans = localFont({ src: './fonts/zt-nature-medium.ttf', weight: '500', sty
 export const metadata: Metadata = {
   title: `${brand.name} - Video Editing Studio`,
   description: 'Short-form, long-form, ads, AI avatars and automation.',
+  ...(brand.favicon ? { icons: { icon: brand.favicon } } : {}),
 };
 
 export const viewport: Viewport = { width: 'device-width', initialScale: 1 };
