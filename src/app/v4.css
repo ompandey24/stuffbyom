@@ -313,6 +313,5 @@ html .bkm-logo img.brand-logo, html[data-theme='dark'] .bkm-logo img.brand-logo 
 .dk-tip small { display: block; font-size: 0.66rem; font-weight: 500; opacity: 0.6; letter-spacing: 0.04em; text-transform: uppercase; }
 .dkw:hover .dk-tip { opacity: 1; translate: -50% 0; }
 
-/* testimonial notes can be dragged anywhere, even out of the board */
-.wall, .wall.wall { overflow: visible; }
-#reviews { position: relative; z-index: 4; }
+/* testimonial notes stay inside the board: if you throw one outside, it is cut off at the edge (like the services box) */
+.wall, .wall.wall { overflow: hidden; }
