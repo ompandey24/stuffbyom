@@ -316,6 +316,7 @@ html .bkm-logo img.brand-logo, html[data-theme='dark'] .bkm-logo img.brand-logo 
 /* testimonial notes stay inside the board: if you throw one outside, it is cut off at the edge (like the services box) */
 .wall, .wall.wall { overflow: hidden; }
 
-/* photo card caption: the white liquid glass stays; the name is black, bold and bigger, the line below is smaller and softer */
-.stcap b { color: #000; font-size: 1.8rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; }
-.stcap span, .stcap.lg span { color: #111; font-size: 1.1rem; font-weight: 600; line-height: 1.35; }
+/* photo card caption: original white glass, text only a little bigger and darker so it is easy to read */
+.stcap b { color: #0a0a0a; font-size: 1.25rem; font-weight: 700; }
+.stcap span, .stcap.lg span { color: #1a1a1a; font-size: 1rem; font-weight: 500; }
+.stcap, .stcap.lg { background: linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.52)); }
