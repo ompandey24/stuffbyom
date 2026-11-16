@@ -319,4 +319,3 @@ html .bkm-logo img.brand-logo, html[data-theme='dark'] .bkm-logo img.brand-logo 
 /* photo card caption: original white glass, text only a little bigger and darker so it is easy to read */
 .stcap b { color: #0a0a0a; font-size: 1.25rem; font-weight: 700; }
 .stcap span, .stcap.lg span { color: #1a1a1a; font-size: 1rem; font-weight: 500; }
-.stcap, .stcap.lg { background: linear-gradient(145deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.52)); }
