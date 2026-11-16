@@ -315,3 +315,7 @@ html .bkm-logo img.brand-logo, html[data-theme='dark'] .bkm-logo img.brand-logo 
 
 /* testimonial notes stay inside the board: if you throw one outside, it is cut off at the edge (like the services box) */
 .wall, .wall.wall { overflow: hidden; }
+
+/* photo card caption: name in white, the line below in black */
+.stcap b { color: #fff; }
+.stcap span, .stcap.lg span { color: #000; }
