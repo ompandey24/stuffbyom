@@ -317,5 +317,5 @@ html .bkm-logo img.brand-logo, html[data-theme='dark'] .bkm-logo img.brand-logo 
 .wall, .wall.wall { overflow: hidden; }
 
 /* photo card caption: the white liquid glass stays; the name is black, bold and bigger, the line below is smaller and softer */
-.stcap b { color: #000; font-size: 1.4rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.15; }
-.stcap span, .stcap.lg span { color: #3a3a3a; font-size: 0.86rem; font-weight: 500; }
+.stcap b { color: #000; font-size: 1.8rem; font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; }
+.stcap span, .stcap.lg span { color: #111; font-size: 1.1rem; font-weight: 600; line-height: 1.35; }
