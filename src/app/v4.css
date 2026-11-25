@@ -319,3 +319,6 @@ html .bkm-logo img.brand-logo, html[data-theme='dark'] .bkm-logo img.brand-logo 
 /* photo card caption: original white glass, text only a little bigger and darker so it is easy to read */
 .stcap b { color: #0a0a0a; font-size: 1.25rem; font-weight: 700; }
 .stcap span, .stcap.lg span { color: #1a1a1a; font-size: 1rem; font-weight: 500; }
+
+/* contact form: the submit button is highlighted in the site's lime green */
+.cform .btn.submit { background: var(--acc); color: #0a0a0a; border: 1px solid var(--acc); border-radius: 999px; font-weight: 600; box-shadow: 0 14px 28px -16px rgba(150, 200, 0, 0.9); }
