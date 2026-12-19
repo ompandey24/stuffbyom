@@ -327,3 +327,6 @@ html .bkm-logo img.brand-logo, html[data-theme='dark'] .bkm-logo img.brand-logo 
 .c3 .cap, .wcard .cap { display: none !important; }
 .mute-prev { pointer-events: none; border: 0; }
 .media.live .pl { opacity: 0; transition: opacity 0.3s; }
+
+/* the grey numbers strip is thinner now (no software names row) */
+.strip { padding: 26px 0; }

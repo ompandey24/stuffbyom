@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { brand, clients, hero, stats, tools, ui } from '@/content';
+import { brand, clients, hero, stats, ui } from '@/content';
 import { Words, Photo, Heart, Check, Arrow, Magnetic, Rich, ease } from './ui';
 
 /* "Hurry, only 3 slots left this month": plain line with a pulsing dot */
@@ -118,7 +118,6 @@ export default function Hero() {
   const b = base;
   const run = true;
   const loopA = [...stats, ...stats, ...stats, ...stats];
-  const loopB = [...tools, ...tools, ...tools, ...tools];
 
   return (
     <section id="top" className="hero" ref={ref}>
@@ -173,13 +172,6 @@ export default function Hero() {
                 <Check size={17} />
                 {s}
               </span>
-            ))}
-          </motion.div>
-        </div>
-        <div className="marquee second">
-          <motion.div className="track" animate={{ x: ['-50%', '0%'] }} transition={{ duration: 44, repeat: Infinity, ease: 'linear' }}>
-            {loopB.map((s, i) => (
-              <span className="pill tool" key={i}>{s}</span>
             ))}
           </motion.div>
         </div>
