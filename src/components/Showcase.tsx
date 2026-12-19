@@ -13,6 +13,7 @@ export default function Showcase({ items, vertical = false }: { items: Video[]; 
   const st = useRef({ pos: 0, vel: 0, goal: null as number | null, hover: false, drag: null as null | { x: number; pos: number; t: number; v: number }, moved: false });
   const { open, node, openRef } = useVideoModal();
   const [playing, setPlaying] = useState<number | null>(null);
+  const [live, setLive] = useState<number[]>([]); // cards that play a muted preview (the one in the middle, two on the wide slider)
   const playRef = useRef<number | null>(null);
   playRef.current = playing;
   const last2 = useRef({ i: -1, t: 0 });
@@ -62,7 +63,8 @@ export default function Showcase({ items, vertical = false }: { items: Video[]; 
     addEventListener('pointerup', up);
 
     let last = performance.now(), raf = 0, vis = true;
-    const io = new IntersectionObserver(([en]) => { vis = en.isIntersecting; }, { rootMargin: '200px' });
+    let want = '', liveT: ReturnType<typeof setTimeout> | undefined;
+    const io = new IntersectionObserver(([en]) => { vis = en.isIntersecting; if (!vis) { want = ''; clearTimeout(liveT); setLive([]); } }, { rootMargin: '200px' });
     io.observe(r);
     const frame = (t: number) => {
       const dt = Math.min((t - last) / 1000, 0.05); last = t;
@@ -87,10 +89,16 @@ export default function Showcase({ items, vertical = false }: { items: Video[]; 
         el.style.pointerEvents = o < 0.3 ? 'none' : 'auto';
         el.classList.toggle('mid', a < 0.5);
       });
+      // which cards are in the middle: they start playing (muted) after staying there for a moment
+      const k = vertical ? 1 : 2, lim = vertical ? 0.6 : 1.1;
+      const mids = list().map((_, i) => ({ i, a: Math.abs(wrapD(i - s.pos)) })).sort((x, y) => x.a - y.a).slice(0, k).filter((x) => x.a < lim).map((x) => x.i).sort((x, y) => x - y);
+      const key = openRef.current ? '' : mids.join(',');
+      if (key !== want) { want = key; clearTimeout(liveT); liveT = setTimeout(() => setLive(key ? key.split(',').map(Number) : []), key ? 700 : 0); }
       raf = requestAnimationFrame(frame);
     };
     raf = requestAnimationFrame(frame);
     return () => {
+      clearTimeout(liveT);
       cancelAnimationFrame(raf); io.disconnect();
       removeEventListener('resize', measure);
       removeEventListener('pointermove', move);
@@ -118,22 +126,30 @@ export default function Showcase({ items, vertical = false }: { items: Video[]; 
   return (
     <div className={`car3d ${vertical ? '' : 'wide'}`} ref={root} data-cursor="Drag">
       <div className="ring3">
-        {items.map((v, i) => (
+        {items.map((v, i) => {
+          const isLive = live.includes(i) && playing !== i;
+          const yt = /youtube\.com\/embed\/([\w-]+)/.exec(v.embed || '');
+          return (
           <div key={i} className="c3" ref={(el) => { els.current[i] = el; }} onClick={() => click(i)} data-cursor={v.views ? `stats:${v.views}|${v.likes}` : undefined}>
             <div className="c3f">
-              <div className="media">
+              <div className={`media${isLive ? ' live' : ''}`}>
                 <Photo tone={v.tone} src={v.thumb} className="fill" />
+                {isLive && (yt ? (
+                  <iframe className="inplay mute-prev" src={`${v.embed}?autoplay=1&mute=1&controls=0&loop=1&playlist=${yt[1]}&playsinline=1&modestbranding=1&rel=0&disablekb=1&fs=0&iv_load_policy=3`} allow="autoplay" tabIndex={-1} aria-hidden />
+                ) : v.src ? (
+                  <video className="inplay mute-prev" src={v.src} autoPlay loop playsInline muted />
+                ) : null)}
                 {playing === i && (v.embed ? (
                   <iframe className="inplay" src={`${v.embed}?autoplay=1`} allow="autoplay; fullscreen" allowFullScreen />
                 ) : v.src ? (
                   <video className="inplay" src={v.src} autoPlay loop playsInline muted />
                 ) : null)}
                 <span className="pl"><i /></span>
-                <span className="cap">{v.title}</span>
               </div>
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
       <button className="arrow prev" aria-label="Previous" onClick={() => step(-1)}>&#8592;</button>
       <button className="arrow next" aria-label="Next" onClick={() => step(1)}>&#8594;</button>

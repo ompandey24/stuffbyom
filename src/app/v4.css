@@ -322,3 +322,8 @@ html .bkm-logo img.brand-logo, html[data-theme='dark'] .bkm-logo img.brand-logo 
 
 /* contact form: the submit button is highlighted in the site's lime green */
 .cform .btn.submit { background: var(--acc); color: #0a0a0a; border: 1px solid var(--acc); border-radius: 999px; font-weight: 600; box-shadow: 0 14px 28px -16px rgba(150, 200, 0, 0.9); }
+
+/* video cards: no title blob on the card (the title shows in the pop-up), the middle card plays muted */
+.c3 .cap, .wcard .cap { display: none !important; }
+.mute-prev { pointer-events: none; border: 0; }
+.media.live .pl { opacity: 0; transition: opacity 0.3s; }
