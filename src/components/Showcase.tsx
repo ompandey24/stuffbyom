@@ -64,6 +64,9 @@ export default function Showcase({ items, vertical = false }: { items: Video[]; 
 
     let last = performance.now(), raf = 0, vis = true;
     let want = '', liveT: ReturnType<typeof setTimeout> | undefined;
+    // every card you can see keeps playing (muted); on a phone only the 3 nearest, so it stays smooth
+    const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
+    const lim = fine ? (vertical ? 3.2 : 2.0) : (vertical ? 1.7 : 1.1);
     const io = new IntersectionObserver(([en]) => { vis = en.isIntersecting; if (!vis) { want = ''; clearTimeout(liveT); setLive([]); } }, { rootMargin: '200px' });
     io.observe(r);
     const frame = (t: number) => {
@@ -90,8 +93,7 @@ export default function Showcase({ items, vertical = false }: { items: Video[]; 
         el.classList.toggle('mid', a < 0.5);
       });
       // which cards are in the middle: they start playing (muted) after staying there for a moment
-      const k = vertical ? 1 : 2, lim = vertical ? 0.6 : 1.1;
-      const mids = list().map((_, i) => ({ i, a: Math.abs(wrapD(i - s.pos)) })).sort((x, y) => x.a - y.a).slice(0, k).filter((x) => x.a < lim).map((x) => x.i).sort((x, y) => x - y);
+      const mids = list().map((_, i) => ({ i, a: Math.abs(wrapD(i - s.pos)) })).filter((x) => x.a < lim).map((x) => x.i);
       const key = openRef.current ? '' : mids.join(',');
       if (key !== want) { want = key; clearTimeout(liveT); liveT = setTimeout(() => setLive(key ? key.split(',').map(Number) : []), key ? 700 : 0); }
       raf = requestAnimationFrame(frame);
