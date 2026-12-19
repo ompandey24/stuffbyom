@@ -204,15 +204,15 @@
     "secondary": "Free sample!",
     "phones": [
       {
-        "src": "",
+        "src": "/uploads/phone-1.webp",
         "tone": 1
       },
       {
-        "src": "",
+        "src": "/uploads/phone-2.webp",
         "tone": 2
       },
       {
-        "src": "",
+        "src": "/uploads/phone-3.webp",
         "tone": 3
       }
     ],
