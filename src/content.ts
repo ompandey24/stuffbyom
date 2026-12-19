@@ -17,6 +17,7 @@ export const work = site.work;
 export const reels = site.reels as Video[];
 export const longs = site.longs as Video[];
 export const FEATURED = Number(site.work.featured) || 8;
+export const FEATURED_LONG = Number((site.work as { featuredLong?: number }).featuredLong) || 8;
 export const services = site.services;
 export const scales = site.scales;
 export const studio = site.studio;

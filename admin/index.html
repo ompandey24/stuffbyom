@@ -306,7 +306,7 @@ const LABEL = {
   title: 'Heading', sub: 'Small text under heading', text: 'Text', badge: 'Small badge', name: 'Name', role: 'Role', src: 'Image / photo', thumb: 'Cover image', img: 'Image',
   embed: 'Video link', href: 'Link', icon: 'Icon', hi: 'Greeting', quote: 'Review text', color: 'Pin colour', q: 'Question', a: 'Answer', cta: 'Button text', tag: 'Small tag', price: 'Price',
   views: 'Views', likes: 'Likes', primary: 'Main button', secondary: 'Second button', slots: 'Slots left this month', ring: 'Rotating ring text', phones: 'Phone pictures (3)', chips: 'Floating chips',
-  featured: 'How many show on the home page (per type)', shortLabel: 'Short videos label', longLabel: 'Long videos label', more: '"Explore more" button', count: 'Count text', label: 'Label',
+  featured: 'How many SHORT videos show on the home page', featuredLong: 'How many LONG videos show on the home page', shortLabel: 'Short videos label', longLabel: 'Long videos label', more: '"Explore more" button', count: 'Count text', label: 'Label',
   center: 'Centre logo / photo', list: 'People', calendly: 'Calendly link (opens in the Book a call popup)', instagram: 'Instagram link', youtube: 'YouTube link', tag_: 'Tagline', services: 'Choices in "What kind of video"',
   budgets: 'Budget choices', bookTitle: 'Side title', bookText: 'Side text', notes: 'Review notes', cardTitle: 'Card title', cardSub: 'Card text', hint: 'Hint', good: 'Highlight this column', features: 'Features',
   items: 'Items', columns: 'Columns', cards: 'Cards', chat: 'Chat messages', side: 'Side (left / right)', company: 'Studio links', legal: 'Legal links', plans: 'Plans', people: 'People', here: 'Is here now', join: 'Join text', note: 'Note',
@@ -601,7 +601,7 @@ function videoCard(arr, i, path, vertical) {
 function renderVideos(key, vertical) {
   const arr = site[key], path = [key];
   const box = h('div');
-  const feat = Number(site.work.featured) || 8;
+  const feat = (key === 'longs' ? Number(site.work.featuredLong) : Number(site.work.featured)) || 8;
   box.append(h('div', { class: 'tip' }, `${arr.length} videos. The first ${feat} show on the home page. All of them (including the rest) show on the "Explore more works" page. Drag the ⋮⋮ handle to reorder.`));
   const quick = h('input', { type: 'text', placeholder: 'Paste a YouTube / Google Drive / Vimeo link here' });
   const where = h('select', { title: 'Where should the new video go?', onchange: () => { addWhere = where.value; } },
