@@ -23,11 +23,11 @@ export default function Showcase({ items, vertical = false }: { items: Video[]; 
   useEffect(() => {
     const s = st.current;
     const SPEED = vertical ? 0.2 : 0.14;
-    const show = vertical ? 3.5 : 2.2;
+    const show = vertical ? 3.5 : 2.7;
     s.vel = SPEED;
     const list = () => els.current.filter(Boolean) as HTMLDivElement[];
     let w = list()[0]?.offsetWidth || 200;
-    const gap = () => w * (vertical ? 1.06 : 0.9);
+    const gap = () => w * (vertical ? 1.06 : 1.08);
     const wrapD = (d: number) => { d = ((d % n) + n) % n; return d > n / 2 ? d - n : d; };
     const measure = () => { w = list()[0]?.offsetWidth || w; };
     addEventListener('resize', measure);
