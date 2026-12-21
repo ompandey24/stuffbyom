@@ -346,3 +346,7 @@ html .bkm-logo img.brand-logo, html[data-theme='dark'] .bkm-logo img.brand-logo 
 .nv-a svg { width: 11px; height: 11px; }
 @media (hover: hover) { .nv-item:hover .nv-a { transform: rotate(45deg); } }
 @media (max-width: 700px) { .nv-head { height: 58px; padding: 0 8px 0 16px; } }
+
+.bk.sm .bk-a.a1 { right: 9px; }
+.bk.sm:hover .bk-a.a1 { right: -24px; }
+.bk.sm:hover .bk-a.a2 { right: 14px; }
