@@ -350,3 +350,27 @@ html .bkm-logo img.brand-logo, html[data-theme='dark'] .bkm-logo img.brand-logo 
 .bk.sm .bk-a.a1 { right: 9px; }
 .bk.sm:hover .bk-a.a1 { right: -24px; }
 .bk.sm:hover .bk-a.a2 { right: 14px; }
+
+/* unzip intro */
+.uz { position: fixed; inset: 0; z-index: 9999; color: #0a0a0a; }
+.uz-half { position: absolute; top: 0; bottom: 0; width: 50%; background: #fff; transition: transform 1s cubic-bezier(.7,0,.15,1); }
+.uz-half.l { left: 0; border-right: 3px solid var(--acc); }
+.uz-half.r { right: 0; border-left: 3px solid var(--acc); }
+.uz.is-open .uz-half.l { transform: translateX(-101%); }
+.uz.is-open .uz-half.r { transform: translateX(101%); }
+.uz-stage { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 0; transition: opacity .35s; }
+.uz.is-open .uz-stage { opacity: 0; }
+.uz-file { width: 150px; height: 188px; padding: 0; background: none; border: 0; cursor: pointer; animation: uz-float 4.5s ease-in-out infinite; -webkit-tap-highlight-color: transparent; }
+.uz-file svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.uz-file.busy { animation: none; cursor: default; }
+.uz-file:hover:not(.busy) { transform: translateY(-4px) scale(1.03); transition: transform .35s cubic-bezier(.34,1.56,.64,1); animation-play-state: paused; }
+.uz-body { transform-box: fill-box; transform-origin: 50% 50%; transition: transform .9s var(--ease), opacity .6s; }
+.uz-tab { transform-box: fill-box; transform-origin: 50% 0; animation: uz-swing 3.2s ease-in-out infinite; }
+.uz-name { margin-top: 18px; font-size: 1.05rem; letter-spacing: -0.01em; }
+.uz-hint { margin-top: 6px; font-size: .88rem; color: #86868b; font-variant-numeric: tabular-nums; min-height: 1.4em; }
+.uz-skip { position: absolute; left: 50%; bottom: 26px; translate: -50% 0; padding: 10px 16px; border-radius: 999px; font-size: .85rem; color: #86868b; }
+.uz-skip:hover { color: #0a0a0a; background: var(--grey); }
+@keyframes uz-float { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes uz-swing { 0%,55%,100% { transform: rotate(0); } 62% { transform: rotate(-14deg); } 70% { transform: rotate(11deg); } 78% { transform: rotate(-6deg); } 86% { transform: rotate(2deg); } }
+.uz-half.l, .uz-half.r { border-color: transparent; transition: transform 1s cubic-bezier(.7,0,.15,1), border-color .2s; }
+.uz.is-open .uz-half { border-color: var(--acc); }

@@ -1,4 +1,5 @@
-import Nav from '@/components/Nav';
+﻿import Nav from '@/components/Nav';
+import Unzip from '@/components/Unzip';
 import Hero from '@/components/Hero';
 import Work from '@/components/Work';
 import Compare from '@/components/Compare';
@@ -13,6 +14,7 @@ import Footer from '@/components/Footer';
 export default function Page() {
   return (
     <>
+      <Unzip />
       <Nav />
       <main>
         <Hero />
@@ -29,3 +31,4 @@ export default function Page() {
     </>
   );
 }
+
