@@ -1,14 +1,25 @@
-'use client';
+﻿'use client';
 
-import { motion } from 'framer-motion';
+import { useRef } from 'react';
+import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
 import { brand, cta, footer, socials, ui } from '@/content';
 import BookBtn from './BookBtn';
 import { Arrow, Magnetic, Reveal, Words, ease } from './ui';
 
+/* each letter of the big name rises as you scroll down, and sinks back as you scroll up */
+function Letter({ ch, i, n, p }: { ch: string; i: number; n: number; p: MotionValue<number> }) {
+  const a = (i / n) * 0.45;
+  const y = useTransform(p, [a, a + 0.5], ['115%', '0%']);
+  const o = useTransform(p, [a, a + 0.35], [0, 1]);
+  return <motion.span className="gl" style={{ y, opacity: o }}>{ch}</motion.span>;
+}
+
 export default function Footer() {
+  const bar = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: bar, offset: ['start end', 'end end'] });
   return (
     <footer className="footer">
-      <div className="wrap cta-in">
+      <motion.div className="wrap cta-in" initial={{ opacity: 0, y: 80 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.25 }} transition={{ duration: 0.9, ease }}>
         <Words text={cta.title} className="h2 big" />
         <Reveal delay={0.25}>
           <p className="sub">{cta.text}</p>
@@ -21,9 +32,9 @@ export default function Footer() {
             <a href={`mailto:${brand.email}`} className="btn btn-ghost" data-cursor="/emoji/hi.webp">{brand.email}</a>
           </Magnetic>
         </Reveal>
-      </div>
+      </motion.div>
 
-      <motion.div className="wrap fcols" initial={{ opacity: 0, y: 40 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: '-40px' }} transition={{ duration: 0.9, ease }}>
+      <motion.div className="wrap fcols" initial={{ opacity: 0, y: 70 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: false, amount: 0.3 }} transition={{ duration: 0.9, ease }}>
         <div>
           <h4>{ui.footer.studio}</h4>
           {footer.company.map((l) => (
@@ -49,10 +60,11 @@ export default function Footer() {
         </div>
       </motion.div>
 
-      <div className="legalbar">
+      <div className="legalbar" ref={bar}>
         <span>&copy; {new Date().getFullYear()} {brand.name}. All rights reserved.</span>
-        <span className="giant" style={{ ['--n' as string]: brand.name.length }}>{brand.name}</span>
+        <span className="giant" style={{ ['--n' as string]: brand.name.length }}>{brand.name.split('').map((c, i) => <Letter key={i} ch={c} i={i} n={brand.name.length} p={scrollYProgress} />)}</span>
       </div>
     </footer>
   );
 }
+
