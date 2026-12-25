@@ -16,7 +16,7 @@ export default function Grass() {
     let blades: Blade[] = [];
     const flies: Fly[] = [];
     const ptr = { x: -999, y: -999, on: false };
-    const GH = 120; // grass height zone
+    const GH = 70; // grass height zone
 
     const build = () => {
       const r = c.getBoundingClientRect();
@@ -27,14 +27,14 @@ export default function Grass() {
       blades = [];
       const step = W < 600 ? 3.4 : 4.2;
       for (let x = -6; x < W + 6; x += step) {
-        const h = 48 + Math.random() * 62;
+        const h = 30 + Math.random() * 40;
         const g = 0.55 + Math.random() * 0.45;
         const hue = 88 + Math.random() * 40;
         blades.push({ x: x + Math.random() * 3, h, w: 2.6 + Math.random() * 2.4, c: `hsl(${hue} 62% ${18 + g * 30}%)`, bend: 0, vel: 0, ph: Math.random() * 6.28 });
       }
       blades.sort((a, b) => a.h - b.h);
       if (!flies.length) {
-        for (let i = 0; i < 5; i++) flies.push({ x: Math.random() * W, y: 30 + Math.random() * (H - GH - 20), t: Math.random() * 100, sp: 0.5 + Math.random() * 0.7, hue: [48, 330, 280, 20, 200][i], s: 5 + Math.random() * 3 });
+        for (let i = 0; i < 5; i++) flies.push({ x: Math.random() * W, y: 20 + Math.random() * (H - 60), t: Math.random() * 100, sp: 0.5 + Math.random() * 0.7, hue: [48, 330, 280, 20, 200][i], s: 5 + Math.random() * 3 });
       }
     };
 
@@ -71,7 +71,7 @@ export default function Grass() {
         f.x += vx; f.y += vy;
         if (f.x > W + 20) f.x = -20;
         if (f.x < -30) f.x = W + 10;
-        f.y = Math.max(16, Math.min(H - GH + 20, f.y));
+        f.y = Math.max(14, Math.min(H - 36, f.y));
         const flap = Math.abs(Math.sin(t * 14 + f.hue));
         ctx.save();
         ctx.translate(f.x, f.y);
@@ -109,7 +109,6 @@ export default function Grass() {
 
   return (
     <div className="grass" aria-hidden>
-      <p className="grass-hint">Please do touch the grass</p>
       <canvas ref={cv} />
     </div>
   );

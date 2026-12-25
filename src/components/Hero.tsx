@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
@@ -126,71 +126,6 @@ function ExtraPhone({ side, n, src, tone, delay }: { side: 'l' | 'r'; n: number;
   );
 }
 
-/* big screens: a fan of phones. Nothing moves by itself. Swipe/drag, sideways scroll, arrows or a click on a side phone brings the next one to the front. */
-type PItem = { src?: string; tone: number };
-function Carousel({ items, start, delay }: { items: PItem[]; start: number; delay: number }) {
-  const [active, setActive] = useState(start);
-  const box = useRef<HTMLDivElement>(null);
-  const drag = useRef<{ x: number; moved: boolean } | null>(null);
-  const lock = useRef(0);
-  const go = (n: number) => setActive((a) => Math.max(0, Math.min(items.length - 1, a + n)));
-
-  useEffect(() => {
-    const el = box.current;
-    if (!el) return;
-    const onWheel = (e: WheelEvent) => {
-      if (Math.abs(e.deltaX) <= Math.abs(e.deltaY) || Math.abs(e.deltaX) < 8) return; // sideways scroll only, so normal page scroll stays free
-      e.preventDefault();
-      const now = Date.now();
-      if (now - lock.current < 420) return;
-      lock.current = now;
-      go(e.deltaX > 0 ? 1 : -1);
-    };
-    el.addEventListener('wheel', onWheel, { passive: false });
-    return () => el.removeEventListener('wheel', onWheel);
-  }, [items.length]);
-
-  return (
-    <div
-      className="pcar"
-      ref={box}
-      onPointerDown={(e) => { drag.current = { x: e.clientX, moved: false }; }}
-      onPointerMove={(e) => { if (drag.current && Math.abs(e.clientX - drag.current.x) > 6) drag.current.moved = true; }}
-      onPointerUp={(e) => {
-        const d = drag.current; drag.current = null;
-        if (d && d.moved) { const dx = e.clientX - d.x; if (Math.abs(dx) > 40) go(dx < 0 ? 1 : -1); }
-      }}
-      onPointerLeave={() => { drag.current = null; }}
-    >
-      {items.map((p, i) => {
-        const d = i - active;
-        return (
-          <motion.div
-            key={i}
-            className={`phone pc-item ${d === 0 ? 'on' : ''}`}
-            style={{ ['--d' as string]: d, ['--a' as string]: Math.abs(d), zIndex: 20 - Math.abs(d), opacity: Math.abs(d) > 3 ? 0 : undefined, pointerEvents: Math.abs(d) > 3 ? 'none' : undefined }}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: Math.abs(d) > 3 ? 0 : 1 }}
-            transition={{ duration: 0.9, ease, delay: i === start ? delay : delay + 0.25 }}
-            onClick={() => { if (!drag.current?.moved && d !== 0) setActive(i); }}
-          >
-            <div className="screen">
-              <Photo tone={p.tone} src={p.src} className="fill" />
-              <span className="rec"><i />REC</span>
-            </div>
-          </motion.div>
-        );
-      })}
-      <button type="button" className="pc-nav prev" aria-label="Previous" onClick={() => go(-1)} disabled={active === 0}>
-        <Arrow size={14} />
-      </button>
-      <button type="button" className="pc-nav next" aria-label="Next" onClick={() => go(1)} disabled={active === items.length - 1}>
-        <Arrow size={14} />
-      </button>
-    </div>
-  );
-}
-
 export default function Hero() {
   const extra = ((hero as unknown as { extra?: { src: string; tone: number }[] }).extra) ?? [];
   const ref = useRef<HTMLElement>(null);
@@ -225,13 +160,8 @@ export default function Hero() {
           <div className="phones">
             <Phone side="left" tone={hero.phones[0]?.tone ?? 1} src={hero.phones[0]?.src} delay={b + 1.1} />
             <Phone side="right" tone={hero.phones[2]?.tone ?? 3} src={hero.phones[2]?.src} delay={b + 1.1} />
-            {extra.length >= 6 && (
-              <Carousel
-                start={4}
-                delay={b + 0.9}
-                items={[extra[2], extra[1], extra[0], hero.phones[0], hero.phones[1], hero.phones[2], extra[3], extra[4], extra[5]]}
-              />
-            )}
+            {extra.slice(0, 3).map((p, i) => <ExtraPhone key={`l${i}`} side="l" n={i + 1} src={p.src} tone={p.tone} delay={b + 1.3 + i * 0.12} />)}
+            {extra.slice(3, 6).map((p, i) => <ExtraPhone key={"r" + i} side="r" n={i + 1} src={p.src} tone={p.tone} delay={b + 1.3 + i * 0.12} />)}
             <Phone side="mid" tone={hero.phones[1]?.tone ?? 2} src={hero.phones[1]?.src} delay={b + 0.9} />
             <motion.span className="chip c1" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: b + 1.9, duration: 0.7, ease }}>
               <motion.span className="chip-in" animate={{ y: [0, -7, 0] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}>
@@ -266,4 +196,5 @@ export default function Hero() {
     </section>
   );
 }
+
 

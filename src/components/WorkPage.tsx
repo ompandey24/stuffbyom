@@ -65,12 +65,6 @@ export default function WorkPage() {
           </AnimatePresence>
         </div>
       </main>
-      {/* only while you work on your own PC (never in the published website): jump to this list in the admin */}
-      {process.env.NODE_ENV === 'development' && (
-        <a className="adm-edit" href={`http://localhost:4100/#${vertical ? 'reels' : 'longs'}`} target="_blank" rel="noreferrer" data-cursor="">
-          &#9998; Add / remove {vertical ? 'short' : 'long'} videos
-        </a>
-      )}
       {node}
     </>
   );

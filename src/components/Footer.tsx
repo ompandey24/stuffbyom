@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import { useRef } from 'react';
 import { motion, useScroll, useTransform, type MotionValue } from 'framer-motion';
@@ -62,9 +62,11 @@ export default function Footer() {
       </motion.div>
 
       <div className="legalbar" ref={bar}>
-        <span>&copy; {new Date().getFullYear()} {brand.name}. All rights reserved.</span>
-        <Grass />
-        <span className="giant" style={{ ['--n' as string]: brand.name.length }}>{brand.name.split('').map((c, i) => <Letter key={i} ch={c} i={i} n={brand.name.length} p={scrollYProgress} />)}</span>
+        <div className="nm">
+          <span className="giant" style={{ ['--n' as string]: brand.name.length }}>{brand.name.split('').map((c, i) => <Letter key={i} ch={c} i={i} n={brand.name.length} p={scrollYProgress} />)}</span>
+          <Grass />
+        </div>
+        <span className="copy">&copy; {new Date().getFullYear()} {brand.name}. All rights reserved.</span>
       </div>
     </footer>
   );

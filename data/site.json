@@ -212,7 +212,7 @@
         "tone": 2
       },
       {
-        "src": "/uploads/phone-3.webp",
+        "src": "/uploads/phone-retail.webp",
         "tone": 3
       }
     ],
@@ -231,11 +231,11 @@
         "tone": 2
       },
       {
-        "src": "/uploads/phone-x3.webp",
+        "src": "/uploads/phone-3.webp",
         "tone": 3
       },
       {
-        "src": "/uploads/phone-x4.webp",
+        "src": "/uploads/phone-lux.webp",
         "tone": 4
       },
       {
@@ -568,11 +568,56 @@
       "likes": ""
     },
     {
+      "title": "CREATOR 4 MAKANA MARLER",
+      "embed": "https://www.youtube.com/embed/e0tTgt2cP2k",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/e0tTgt2cP2k/hqdefault.jpg",
+      "tone": 3,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "damac 2",
+      "embed": "https://www.youtube.com/embed/OS15VFzt1uY",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/OS15VFzt1uY/hqdefault.jpg",
+      "tone": 2,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "SC05   Kamla",
+      "embed": "https://www.youtube.com/embed/ggkA9svgO9o",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/ggkA9svgO9o/hqdefault.jpg",
+      "tone": 9,
+      "views": "",
+      "likes": ""
+    },
+    {
       "title": "SC07   Kamla",
       "embed": "https://www.youtube.com/embed/VSJEnCXKk4I",
       "src": "",
       "thumb": "https://i.ytimg.com/vi/VSJEnCXKk4I/hqdefault.jpg",
       "tone": 8,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "14 months mein 2x return DRAFT 2",
+      "embed": "https://www.youtube.com/embed/wxUj2u_aj_Q",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/wxUj2u_aj_Q/hqdefault.jpg",
+      "tone": 1,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "VAT FORMULA",
+      "embed": "https://www.youtube.com/embed/PwihiE3u0H8",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/PwihiE3u0H8/hqdefault.jpg",
+      "tone": 11,
       "views": "",
       "likes": ""
     },
@@ -591,24 +636,6 @@
       "src": "",
       "thumb": "https://i.ytimg.com/vi/eZnYsorhogA/hqdefault.jpg",
       "tone": 10,
-      "views": "",
-      "likes": ""
-    },
-    {
-      "title": "VAT FORMULA",
-      "embed": "https://www.youtube.com/embed/PwihiE3u0H8",
-      "src": "",
-      "thumb": "https://i.ytimg.com/vi/PwihiE3u0H8/hqdefault.jpg",
-      "tone": 11,
-      "views": "",
-      "likes": ""
-    },
-    {
-      "title": "SC05   Kamla",
-      "embed": "https://www.youtube.com/embed/ggkA9svgO9o",
-      "src": "",
-      "thumb": "https://i.ytimg.com/vi/ggkA9svgO9o/hqdefault.jpg",
-      "tone": 9,
       "views": "",
       "likes": ""
     },
@@ -919,24 +946,6 @@
       "likes": ""
     },
     {
-      "title": "damac 2",
-      "embed": "https://www.youtube.com/embed/OS15VFzt1uY",
-      "src": "",
-      "thumb": "https://i.ytimg.com/vi/OS15VFzt1uY/hqdefault.jpg",
-      "tone": 2,
-      "views": "",
-      "likes": ""
-    },
-    {
-      "title": "CREATOR 4 MAKANA MARLER",
-      "embed": "https://www.youtube.com/embed/e0tTgt2cP2k",
-      "src": "",
-      "thumb": "https://i.ytimg.com/vi/e0tTgt2cP2k/hqdefault.jpg",
-      "tone": 3,
-      "views": "",
-      "likes": ""
-    },
-    {
       "title": "CB FOUNDER REEL draft 3",
       "embed": "https://www.youtube.com/embed/coBL9pWA0mY",
       "src": "",
@@ -960,15 +969,6 @@
       "src": "",
       "thumb": "https://i.ytimg.com/vi/1jObDiRDH-M/hqdefault.jpg",
       "tone": 6,
-      "views": "",
-      "likes": ""
-    },
-    {
-      "title": "14 months mein 2x return DRAFT 2",
-      "embed": "https://www.youtube.com/embed/wxUj2u_aj_Q",
-      "src": "",
-      "thumb": "https://i.ytimg.com/vi/wxUj2u_aj_Q/hqdefault.jpg",
-      "tone": 1,
       "views": "",
       "likes": ""
     },
