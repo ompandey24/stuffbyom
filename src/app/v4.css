@@ -451,3 +451,18 @@ html .legalbar .giant { margin-top: 0; margin-bottom: 0; }
 }
 
 @media (max-width: 700px) { .nm .grass { bottom: -14px; } .nm .grass canvas { height: 44px; } .legalbar .giant { padding-bottom: 0.12em; } }
+
+/* footer, final: gentle 15px curve, name fits fully, less empty black */
+.legalbar { border-radius: 15px 15px 0 0 !important; margin-top: -15px !important; padding-top: 8px !important; }
+.footer .fcols { margin-bottom: 15px !important; }
+.legalbar .copy { padding: 14px 0 16px !important; }
+.legalbar .giant { margin-top: 4px !important; }
+@media (max-width: 700px) {
+  .legalbar .giant { font-size: calc(86vw / (var(--n, 9) * 0.66)) !important; padding-bottom: 0.1em; }
+  .legalbar .copy { padding: 12px 0 14px !important; }
+  .nm .grass { bottom: -12px; }
+  .nm .grass canvas { height: 40px; }
+}
+@media (min-width: 701px) { .legalbar .giant { font-size: min(17rem, calc(92vw / (var(--n, 9) * 0.66))) !important; } }
+
+@media (max-width: 700px) { .nm .grass { bottom: 0; } .nm .grass canvas { height: 36px; } .legalbar .copy { padding: 16px 0 18px !important; } }
