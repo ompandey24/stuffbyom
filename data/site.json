@@ -223,16 +223,16 @@
     "ring": "Open for new projects • Open for new projects • ",
     "extra": [
       {
+        "src": "/uploads/phone-3.webp",
+        "tone": 3
+      },
+      {
         "src": "/uploads/phone-x1.webp",
         "tone": 1
       },
       {
         "src": "/uploads/phone-x2.webp",
         "tone": 2
-      },
-      {
-        "src": "/uploads/phone-3.webp",
-        "tone": 3
       },
       {
         "src": "/uploads/phone-lux.webp",
