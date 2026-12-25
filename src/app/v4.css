@@ -396,3 +396,25 @@ html .legalbar .giant, html .legalbar .giant .gl { font-family: var(--font-displ
 html { scrollbar-width: none; -ms-overflow-style: none; }
 html::-webkit-scrollbar, body::-webkit-scrollbar { display: none; width: 0; }
 
+
+/* more tilted phones on big screens (hidden below 1100px) */
+.xtra { display: none; }
+@media (min-width: 1100px) {
+  #top.hero { overflow-x: clip; }
+  .phones { width: 100vw; align-self: center; }
+  .xtra { display: block; }
+  .phone.xl1 { left: calc(50% - var(--pw) * 2.3); right: auto; top: 104px; }
+  .phone.xl2 { left: calc(50% - var(--pw) * 3.2); right: auto; top: 66px; }
+  .phone.xl3 { left: calc(50% - var(--pw) * 4.1); right: auto; top: 118px; }
+  .phone.xr1 { right: calc(50% - var(--pw) * 2.3); left: auto; top: 110px; }
+  .phone.xr2 { right: calc(50% - var(--pw) * 3.2); left: auto; top: 72px; }
+  .phone.xr3 { right: calc(50% - var(--pw) * 4.1); left: auto; top: 124px; }
+}
+
+/* footer name: smaller and a bit higher on phones */
+@media (max-width: 700px) {
+  .legalbar { padding-bottom: 18px; }
+  .legalbar .giant { font-size: calc(82vw / (var(--n, 9) * 0.66)); margin-bottom: 0; margin-top: 22px; line-height: 0.9; padding-bottom: 0.08em; }
+}
+
+@media (max-width: 700px) { .legalbar { padding-bottom: 42px; } }

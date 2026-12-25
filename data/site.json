@@ -220,7 +220,33 @@
       "50M+ Views",
       "35+ Clients"
     ],
-    "ring": "Open for new projects • Open for new projects • "
+    "ring": "Open for new projects • Open for new projects • ",
+    "extra": [
+      {
+        "src": "/uploads/phone-x1.webp",
+        "tone": 1
+      },
+      {
+        "src": "/uploads/phone-x2.webp",
+        "tone": 2
+      },
+      {
+        "src": "/uploads/phone-x3.webp",
+        "tone": 3
+      },
+      {
+        "src": "/uploads/phone-x4.webp",
+        "tone": 4
+      },
+      {
+        "src": "/uploads/phone-x5.webp",
+        "tone": 5
+      },
+      {
+        "src": "/uploads/phone-x6.webp",
+        "tone": 6
+      }
+    ]
   },
   "longs": [
     {
@@ -826,6 +852,177 @@
       "src": "",
       "thumb": "https://i.ytimg.com/vi/-G3h2pta-AA/hqdefault.jpg",
       "tone": 6,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "Short 3 draft 1",
+      "embed": "https://www.youtube.com/embed/zHIfflQykx4",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/zHIfflQykx4/hqdefault.jpg",
+      "tone": 1,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "ikea make you draft 3",
+      "embed": "https://www.youtube.com/embed/x8HEgaL_gFE",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/x8HEgaL_gFE/hqdefault.jpg",
+      "tone": 2,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "HS 03 final",
+      "embed": "https://www.youtube.com/embed/vfJyO73uH9c",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/vfJyO73uH9c/hqdefault.jpg",
+      "tone": 3,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "HS 04 final",
+      "embed": "https://www.youtube.com/embed/xu5xmjrqIc8",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/xu5xmjrqIc8/hqdefault.jpg",
+      "tone": 4,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "High Production 6   Content draft 1",
+      "embed": "https://www.youtube.com/embed/m9AZMiruCF0",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/m9AZMiruCF0/hqdefault.jpg",
+      "tone": 5,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "High Production 5   Content draft 1",
+      "embed": "https://www.youtube.com/embed/DVGHSEt42qY",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/DVGHSEt42qY/hqdefault.jpg",
+      "tone": 6,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "High Production 4   Content draft 1",
+      "embed": "https://www.youtube.com/embed/-8KjfVOyJB0",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/-8KjfVOyJB0/hqdefault.jpg",
+      "tone": 1,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "damac 2",
+      "embed": "https://www.youtube.com/embed/OS15VFzt1uY",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/OS15VFzt1uY/hqdefault.jpg",
+      "tone": 2,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "CREATOR 4 MAKANA MARLER",
+      "embed": "https://www.youtube.com/embed/e0tTgt2cP2k",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/e0tTgt2cP2k/hqdefault.jpg",
+      "tone": 3,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "CB FOUNDER REEL draft 3",
+      "embed": "https://www.youtube.com/embed/coBL9pWA0mY",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/coBL9pWA0mY/hqdefault.jpg",
+      "tone": 4,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "AD 1 HOOK 1 9AV draft 1",
+      "embed": "https://www.youtube.com/embed/sFjfLBFlya4",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/sFjfLBFlya4/hqdefault.jpg",
+      "tone": 5,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "9AV AD 02 HOOK 1 draft 1",
+      "embed": "https://www.youtube.com/embed/1jObDiRDH-M",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/1jObDiRDH-M/hqdefault.jpg",
+      "tone": 6,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "14 months mein 2x return DRAFT 2",
+      "embed": "https://www.youtube.com/embed/wxUj2u_aj_Q",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/wxUj2u_aj_Q/hqdefault.jpg",
+      "tone": 1,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "Beyond Obligation draft 3",
+      "embed": "https://www.youtube.com/embed/LXjsHwsrutE",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/LXjsHwsrutE/hqdefault.jpg",
+      "tone": 2,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "RM 02 Why no experience in life is a waste",
+      "embed": "https://www.youtube.com/embed/nMosI5TF41U",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/nMosI5TF41U/hqdefault.jpg",
+      "tone": 3,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "Obesity is a disease of the brain wthout watermark",
+      "embed": "https://www.youtube.com/embed/yjrikKrTW5Y",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/yjrikKrTW5Y/hqdefault.jpg",
+      "tone": 4,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "Day 12 Why McDonald's Kiosk Strategy Boosts Order Size  draft 3",
+      "embed": "https://www.youtube.com/embed/PE-LYXM7Wjs",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/PE-LYXM7Wjs/hqdefault.jpg",
+      "tone": 5,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "BELLAGIO – REEL 08 RF FINAL",
+      "embed": "https://www.youtube.com/embed/FwkzjNbq2KU",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/FwkzjNbq2KU/hqdefault.jpg",
+      "tone": 6,
+      "views": "",
+      "likes": ""
+    },
+    {
+      "title": "High Production 1   Performance  draft1",
+      "embed": "https://www.youtube.com/embed/q0jyVDcvogM",
+      "src": "",
+      "thumb": "https://i.ytimg.com/vi/q0jyVDcvogM/hqdefault.jpg",
+      "tone": 1,
       "views": "",
       "likes": ""
     }

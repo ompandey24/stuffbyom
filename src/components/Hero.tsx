@@ -112,7 +112,22 @@ function Phone({ side, tone, src, delay }: { side: 'left' | 'mid' | 'right'; ton
   );
 }
 
+/* extra tilted phones on very wide screens. n = 1..3 counted outward from the centre, left or right. Hidden on small screens. */
+const XROT: Record<string, number> = { l1: -9, l2: -6, l3: -10, r1: 10, r2: 7, r3: 11 };
+function ExtraPhone({ side, n, src, tone, delay }: { side: 'l' | 'r'; n: number; src?: string; tone: number; delay: number }) {
+  const key = `${side}${n}`;
+  return (
+    <motion.div className={`phone xtra x${key}`} initial={{ y: 200, opacity: 0, rotate: 0 }} animate={{ y: 0, opacity: 1, rotate: XROT[key] }} transition={{ duration: 1.3, ease, delay }}>
+      <div className="screen">
+        <Photo tone={tone} src={src} className="fill" />
+        <span className="rec"><i />REC</span>
+      </div>
+    </motion.div>
+  );
+}
+
 export default function Hero() {
+  const extra = ((hero as unknown as { extra?: { src: string; tone: number }[] }).extra) ?? [];
   const ref = useRef<HTMLElement>(null);
   const base = 0.15;
   const b = base;
@@ -145,6 +160,8 @@ export default function Hero() {
           <div className="phones">
             <Phone side="left" tone={hero.phones[0]?.tone ?? 1} src={hero.phones[0]?.src} delay={b + 1.1} />
             <Phone side="right" tone={hero.phones[2]?.tone ?? 3} src={hero.phones[2]?.src} delay={b + 1.1} />
+            {extra.slice(0, 3).map((p, i) => <ExtraPhone key={`l${i}`} side="l" n={i + 1} src={p.src} tone={p.tone} delay={b + 1.3 + i * 0.12} />)}
+            {extra.slice(3, 6).map((p, i) => <ExtraPhone key={`r${i}`} side="r" n={i + 1} src={p.src} tone={p.tone} delay={b + 1.3 + i * 0.12} />)}
             <Phone side="mid" tone={hero.phones[1]?.tone ?? 2} src={hero.phones[1]?.src} delay={b + 0.9} />
             <motion.span className="chip c1" initial={{ opacity: 0, scale: 0.6 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: b + 1.9, duration: 0.7, ease }}>
               <motion.span className="chip-in" animate={{ y: [0, -7, 0] }} transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}>
