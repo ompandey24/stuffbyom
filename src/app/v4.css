@@ -439,3 +439,15 @@ html .legalbar .giant { margin-top: -6px; }
 .legalbar { padding-bottom: 0 !important; }
 html .legalbar .giant { margin-top: 0; margin-bottom: 0; }
 @media (max-width: 700px) { .nm .grass canvas { height: 84px; } .legalbar .copy { padding: 14px 0 24px; } }
+
+/* footer tweaks: small copyright on the side, bigger name, lower grass on phones */
+.legalbar .copy { text-align: left; font-size: .72rem; color: #8a8a8a; padding: 20px 0 24px; letter-spacing: .01em; }
+.nm .grass canvas { height: 92px; }
+@media (max-width: 700px) {
+  .legalbar .giant { font-size: calc(96vw / (var(--n, 9) * 0.66)); margin-top: 8px; }
+  .nm .grass { bottom: -10px; }
+  .nm .grass canvas { height: 58px; }
+  .legalbar .copy { font-size: .66rem; padding: 26px 0 70px; }
+}
+
+@media (max-width: 700px) { .nm .grass { bottom: -14px; } .nm .grass canvas { height: 44px; } .legalbar .giant { padding-bottom: 0.12em; } }
